@@ -664,6 +664,7 @@
         Now that we have everything, let us show a few examples before we finish this lesson and continue
         about eigenvalues and eigenvectors in the next lesson.
       </p>
+      
       <div class="cm-example-card">
         <div class="cm-labels-row">
           <div class="cm-badge cm-badge--example">EXAMPLE</div>
@@ -671,15 +672,15 @@
         <p>
           Let \(T: \mathbb R^2 \to \mathbb R^2\) be the linear transformation that rotates vectors by
           \(45^{\circ}\). Find the eigenvalues and eigenvectors associated with the transformation \(T\).
-          Notice that a rotation transformation rotates all vectors by some amount, which means that all
-          vectors change direction. This will cause any nonzero real vector to leave the line it spans.
-          Then how are we supposed to get a given vector and eigenvalue? Does it even make sense, and is
-          it even valid? That is what we want to investigate here.
+          As you may expect, a rotation transformation rotates every nonzero vector by some amount, which
+          means that every nonzero real vector leaves the line it spans. Then how are we supposed to get
+          a given vector and eigenvalue? Does it even make sense, and is it even valid? That is what we
+          want to investigate here.
         </p>
         <br />
         <p>
-          Let us choose the basis for \(\mathbb R^2\) to be the standard basis. Then the transformation matrix is, as
-          you may remember from the linear transformation lesson:
+          Let us choose the basis for \(\mathbb R^2\) to be the standard basis. Then the transformation
+          matrix is, as you may remember from the linear transformation lesson:
           \[
           \mathbf A =
           \begin{pmatrix}
@@ -687,14 +688,15 @@
             \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2}
           \end{pmatrix}
           \]
-          Alright then, to find the eigenvalues, we first need to find the characteristic polynomial equation
-          from the eigenvalue equation:
+          Alright then, to find the eigenvalues, we first need to find the characteristic polynomial
+          equation from the eigenvalue equation:
           \[
           \det\left(\mathbf A - \lambda \mathbb I \right) = 0
           \]
           \[
           \Rightarrow
-          \det\left(\begin{pmatrix}
+          \det\left(
+          \begin{pmatrix}
             \frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \\
             \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2}
           \end{pmatrix}
@@ -702,7 +704,8 @@
           \begin{pmatrix}
             \lambda & 0 \\
             0 & \lambda
-          \end{pmatrix}\right) = 0
+          \end{pmatrix}
+          \right) = 0
           \]
           \[
           \Rightarrow
@@ -714,8 +717,7 @@
           \]
           Calculating the determinant gives:
           \[
-          \left(\frac{\sqrt{2}}{2} - \lambda\right)
-          \left(\frac{\sqrt{2}}{2} - \lambda\right) 
+          \left(\frac{\sqrt{2}}{2} - \lambda\right)^2
           -
           \left(-\frac{\sqrt{2}}{2}\right)
           \left(\frac{\sqrt{2}}{2}\right) = 0
@@ -734,31 +736,46 @@
           Indeed, they are complex. Since \(T\) is a transformation from
           \(\mathbb R^2\) to \(\mathbb R^2\), these complex roots are not
           eigenvalues of \(T\) over \(\mathbb R\). Thus \(T\) has no real
-          eigenvalues. What is going on here? Let us try to verify it in case we are wrong.
-          First, let us check the trace of the matrix against the sum of these
-          complex roots. The roots are \(\lambda_1 = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\) and
-          \(\lambda_2 = \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i\). Their sum is \(\sqrt{2}\), and the
-          trace of the matrix \(\mathbf A\) is
-          \(\text{tr}(\mathbf A) = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2} = \sqrt{2}\).
+          eigenvalues.
+
+          However, the same matrix can also be used to define a complex-linear transformation
+          \(T_{\mathbb C}:\mathbb C^2\to\mathbb C^2\). This is the complexification of \(T\).
+          The matrix \(\mathbf A\) represents this transformation relative to the standard basis
+          of \(\mathbb C^2\), with the same entries as before. In this complex vector space,
+          the complex numbers we found are eigenvalues, and their corresponding eigenvectors
+          belong to \(\mathbb C^2\), rather than \(\mathbb R^2\).
+
+          Now that we have made this distinction, let us verify our results. Since we are
+          considering the characteristic polynomial over \(\mathbb C\), its roots should
+          satisfy the trace and determinant identities. First, let us check the trace
+          of the matrix against the sum of these complex roots. The roots are
+          \(\lambda_1 = \frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\) and
+          \(\lambda_2 = \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i\). Their sum is
+          \(\sqrt{2}\), and the trace of the matrix \(\mathbf A\) is
+          \[
+          \operatorname{tr}(\mathbf A)
+          =
+          \frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}
+          =\sqrt{2}.
+          \]
+          So the trace matches the sum of the complex roots.
         </p>
         <p>
-          The trace matches the sum of the complex roots, but what about the determinant? The matrix
-          \(\mathbf A\) has determinant \(\det(\mathbf A) = 1\), since a rotation preserves lengths and
-          area and this rotation preserves orientation. It should match the product of the complex roots:
+          But what about the determinant? The matrix \(\mathbf A\) has determinant
+          \(\det(\mathbf A) = 1\), since a rotation preserves area and this rotation
+          also preserves orientation. It should match the product of the complex roots:
           \[
           \lambda_1 \lambda_2 =
           \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)
           \left(\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2}i\right)
           =
-          \left(\frac{\sqrt{2}}{2}\right)^2 - \left(\frac{\sqrt{2}}{2}i\right)^2 = 1.
+          \left(\frac{\sqrt{2}}{2}\right)^2
+          -
+          \left(\frac{\sqrt{2}}{2}i\right)^2
+          = 1.
           \]
-          So that is also fine. So what happened? We were working on \(\mathbb R^2\), then why are we
-          getting complex solutions? The important point is that the original transformation is
-          \(T:\mathbb R^2\to\mathbb R^2\), so it has no real eigenvalues. However, the same matrix can
-          also be used to define a complex-linear transformation
-          \(T_{\mathbb C}:\mathbb C^2\to\mathbb C^2\). In that complex vector space, the complex
-          numbers we found are eigenvalues, and the corresponding eigenvectors have complex entries.
-          The same numerical matrix is used because the corresponding standard basis is used.
+          So that is also fine. The determinant matches as well. The complex roots are
+          therefore consistent with both the trace and determinant of the matrix.
         </p>
         <p>
           Let us now find the complex eigenvectors as well. Let a vector be
@@ -791,24 +808,36 @@
           = \begin{pmatrix}x\\-ix\end{pmatrix}
           = x\begin{pmatrix}1\\-i\end{pmatrix}
           \]
-          So that means the eigenvector associated with \(\lambda_1\) is:
+          Since an eigenvector must be nonzero, \(x\neq 0\). Therefore, every nonzero
+          scalar multiple of the following vector is an eigenvector associated with
+          \(\lambda_1\):
           \[
           \mathbf x_1 = \begin{pmatrix}1\\-i\end{pmatrix}
+          \in\mathbb C^2.
           \]
-          Similarly, we find the eigenvector associated with \(\lambda_2\):
+          Similarly, we find the eigenvector associated with \(\lambda_2\). It is:
           \[
           \mathbf x_2 = \begin{pmatrix}1\\i\end{pmatrix}
+          \in\mathbb C^2.
           \]
           So, for \(T_{\mathbb C}\):
           \[
-          \boxed{\lambda_{1,2} = \frac{\sqrt{2}}{2} \pm \frac{\sqrt{2}}{2}i}
+          \boxed{
+          \lambda_{1,2} =
+          \frac{\sqrt{2}}{2} \pm \frac{\sqrt{2}}{2}i
+          }
           \]
           \[
-          \boxed{\mathbf x_1 = \begin{pmatrix}1\\-i\end{pmatrix}, \quad \mathbf x_2 = \begin{pmatrix}1\\i\end{pmatrix}}
+          \boxed{
+          \mathbf x_1 = \begin{pmatrix}1\\-i\end{pmatrix},
+          \quad
+          \mathbf x_2 = \begin{pmatrix}1\\i\end{pmatrix}
+          }
           \]
           Feel free to apply \(\mathbf A\) to the complex eigenvectors that we found.
         </p>
       </div>
+
       <p>
         In this lesson, we explored the idea of eigenvalues and eigenvectors. In the next lesson, we will
         go into this topic more deeply, and maybe we will solve a few real-life examples. Meanwhile, it is a
