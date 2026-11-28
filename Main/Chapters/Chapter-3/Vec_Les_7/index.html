@@ -91,317 +91,217 @@
     
     <div class="content">
       
-      <h2>Introduction</h2>
-      <p>
-        This is an introduction to
-        <strong>Eigenvalues and Eigenvectors</strong>. They are among the most
-        widely used and useful mathematical concepts you will come across.
-        This lesson should prepare you well and teach you the core concepts and
-        essence of Eigenvalues and Eigenvectors.
-      </p>
+      
+    <h2>Introduction</h2>
+    <p>
+      This is an introduction to
+      <strong>Eigenvalues and Eigenvectors</strong>. It may be one of the most
+      used and useful mathematical concepts you will come across often. This
+      lesson should prepare you well and teach you the core concepts and essence of Eigenvalues and Eigenvectors.
+    </p>
+    <p>
+      One of the reasons why Eigenvalues and Eigenvectors are wonderful is
+      that they allow us to simplify many (not all) problems to a relatively
+      simple, concise, and clean form. This usually happens when we choose the
+      eigenvectors as the basis, assuming an eigenbasis exists. Of course, this is not a
+      general strategy. In this lesson, we will talk about the
+      general idea of Eigenvalues and Eigenvectors. Later in this chapter, we will discuss a
+      few applications and build models using Eigenvalues and Eigenvectors to solve different practical problems.
+    </p>
 
-      <p>
-        One of the reasons why Eigenvalues and Eigenvectors are wonderful is
-        that they allow us to simplify many (not all) problems into a relatively
-        simple, concise, and clean form. This usually happens when we choose a
-        basis consisting of eigenvectors, provided such a basis exists. In
-        finite-dimensional spaces, a linear transformation that has such a
-        basis is called <strong>diagonalizable</strong>. Of course, this is
-        not a general strategy, since not every linear transformation is
-        diagonalizable. In this lesson, we will talk about the general idea of
-        Eigenvalues and Eigenvectors. Later in this chapter, we will discuss a
-        few applications and build models using Eigenvalues and Eigenvectors to
-        solve different practical problems.
-      </p>
+    <h2>Eigenvalues and Eigenvectors</h2>
+    <p>
+      Assume we have a linear transformation \(T: \mathbb V \to \mathbb V\). If we apply
+      \(T\) to \(\mathbf v \in \mathbb V\), it
+      will map the vector to some other
+      vector of \(\mathbb V\). But there <strong>could be</strong>
+      vectors in \(\mathbb V\) that remain on the line that they span. What we are
+      basically saying is: assume \(\mathbf v\) is such a vector. Then if we
+      apply \(T\) to \(\mathbf v\), what we will get is a scaled vector
+      \(\lambda \mathbf v\), as you can see \(\lambda \mathbf v\) lies on the line that
+      \(\mathbf v\) spans. So what \(T\) does to the vector \(\mathbf v\) is just scale it by a factor of \(\lambda\).
+    </p>
+    <p>\[ T(\mathbf v) = \lambda \mathbf v \]</p>
+    <p>
+      Here, \(\lambda\) is what we call the <strong>eigenvalue</strong>, and \(\mathbf v\) is
+      the <strong>eigenvector</strong>. So basically, \(\lambda\) is the scale factor relating
+      \(T(\mathbf v)\) to \(\mathbf v\). Keep in mind, \(\mathbf 0_\mathbb{V}\) is not an eigenvector, but \(\lambda = 0\) is a valid eigenvalue. When \(\lambda = 0\), the eigenvector is mapped to the zero vector.
+      Also, when \(\lambda\) is negative, the eigenvector is scaled and its direction is reversed.
+    </p>
+    <p>
+      A useful point: remember \(T\) is a transformation \(\mathbb V
+      \to \mathbb V\), so the domain and codomain are the same vector space.
+      When we write the matrix equation \(A\mathbf x = \lambda \mathbf x\), we
+      are using the same basis to represent the vectors and the matrix. The
+      eigenvectors themselves are intrinsic to the linear transformation
+      \(T\); only their coordinate representations depend on the basis.
+    </p>
+    <p>
+      Indeed, below we have shown an example. In the animation below, as you
+      can see, as we apply the transformation, the points on the grid and the vectors
+      change and transform, but the two vectors we have drawn remain on the
+      same lines that they originally spanned. They only change in scale, as
+      we mentioned.
+    </p>
 
-      <h2>Eigenvalues and Eigenvectors</h2>
+    <div class="Animation">
+      <div class="Cont_ent">
+        <figure class="media">
+          <img
+            src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Images/eig_1.png"
+            alt="Manim rendering showing linear combination of vectors"
+            loading="lazy"
+          />
+        </figure>
 
-      <p>
-        Assume we have a linear transformation \(T: \mathbb V \to \mathbb V\).
-        If we apply \(T\) to a nonzero vector \(\mathbf v \in \mathbb V\), it
-        will map the vector to some other vector of \(\mathbb V\). But there
-        <strong>could be</strong> nonzero vectors in \(\mathbb V\) whose images
-        remain on the lines that they span. What we are basically saying is:
-        assume \(\mathbf v\) is such a vector. Then if we apply \(T\) to
-        \(\mathbf v\), what we will get is a scaled vector
-        \(\lambda \mathbf v\), as you can see,
-        \(\lambda \mathbf v\) lies on the line spanned by \(\mathbf v\).
-        So what \(T\) does to the vector \(\mathbf v\) is just scale it by a
-        factor of \(\lambda\).
-      </p>
-
-      <p>\[ T(\mathbf v) = \lambda \mathbf v \]</p>
-
-      <p>
-        Here, \(\lambda\) is what we call the <strong>eigenvalue</strong>, and
-        \(\mathbf v\) is the <strong>eigenvector</strong> corresponding to
-        \(\lambda\). So basically, \(\lambda\) is the scale factor relating
-        \(T(\mathbf v)\) to \(\mathbf v\).
-        Keep in mind, \(\mathbf 0_\mathbb V\) is not an eigenvector, but
-        \(\lambda = 0\) can be a valid eigenvalue. However, zero is an
-        eigenvalue of a particular transformation only if that transformation
-        maps some nonzero vector to the zero vector.
-      </p>
-
-      <p>
-        When we are working over \(\mathbb R\), the sign of the eigenvalue also
-        tells us something about the transformation: if \(\lambda > 0\), the
-        vector is scaled without reversing direction; if \(\lambda < 0\),
-        its direction is reversed; and if \(\lambda = 0\), it is mapped to
-        the zero vector.
-      </p>
-
-      <p>
-        Note: A little side note, remember \(T\) is a transformation
-        \(\mathbb V \to \mathbb V\), so the domain and codomain are the same
-        vector space. When \(\mathbb V\) is finite-dimensional and we choose
-        a basis \(\mathcal B\), we use that same basis to represent the input
-        and output vectors. If \(A\) is the matrix representing \(T\) with
-        respect to \(\mathcal B\), then the matrix equation is
-        \(A[\mathbf v]_{\mathcal B} =
-        \lambda[\mathbf v]_{\mathcal B}\).
-        The eigenvectors themselves are elements of \(\mathbb V\); only their
-        coordinate representations depend on the basis.
-      </p>
-
-      <p>
-        The animation below illustrates this idea. As we apply the
-        transformation, the points on the grid and the vectors change, but
-        the two highlighted vectors remain on the same lines that they
-        originally spanned. Their images are simply scalar multiples of
-        the original vectors.
-      </p>
-
-      <div class="Animation">
-        <div class="Cont_ent">
-          <figure class="media">
-            <img
-              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Images/eig_1.png"
-              alt="Manim rendering showing linear combination of vectors"
-              loading="lazy"
+        <figure class="media">
+          <video
+            controls
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Images/eig_1.png"
+          >
+            <source
+              src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Videos/eig_1.mp4"
+              type="video/mp4"
             />
-          </figure>
-
-          <figure class="media">
-            <video
-              controls
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Images/eig_1.png"
-            >
-              <source
-                src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Videos/eig_1.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </figure>
-        </div>
+            Your browser does not support the video tag.
+          </video>
+        </figure>
       </div>
+    </div>
 
+    <p>
+      The specific transformation that we did was a stretch along the
+      eigendirections. We used the standard basis to define the matrix
+      associated with the linear transformation, and we got: \[A =
+      \begin{pmatrix} 2 & 1\\ 1 & 2 \end{pmatrix} \] The eigenvectors and
+      eigenvalues associated with this transformation are: \[ \mathbf v_1 =
+      \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad \mathbf v_2 =
+      \begin{pmatrix} 1 \\ -1 \end{pmatrix} \] We have seen that even though
+      our first eigenvector did scale, our second vector did not move at all.
+      This is because the second vector had an eigenvalue \(1\). The
+      eigenvalues associated with both eigenvectors are: \[ \lambda_1 = 3,
+      \quad \lambda_2 = 1 \]
+    </p>
+
+    <p>
+      Below is the formal definition of Eigenvalues and Eigenvectors.
+    </p>
+
+    <div class="definition-box">
       <p>
-        The specific transformation that we used scales vectors along the
-        eigendirections. We used the standard basis to define the matrix
-        associated with the linear transformation, and we got:
-        \[
-        A =
-        \begin{pmatrix}
-        2 & 1\\
-        1 & 2
-        \end{pmatrix}
-        \]
-        The eigenvectors and eigenvalues associated with this transformation
-        are:
-        \[
-        \mathbf v_1 =
-        \begin{pmatrix} 1 \\ 1 \end{pmatrix},
-        \quad
-        \mathbf v_2 =
-        \begin{pmatrix} 1 \\ -1 \end{pmatrix}
-        \]
-        We have seen that our first eigenvector was scaled, while our second
-        vector did not move at all. This is because the second vector had an
-        eigenvalue of \(1\). The eigenvalues associated with both eigenvectors
-        are:
-        \[
-        \lambda_1 = 3,
-        \quad
-        \lambda_2 = 1
-        \]
+        <strong class="DEF">Definition:</strong>
+        Suppose \(\mathbb V\) is a vector space over a field \(\mathbb F\). Let
+        \(T:\mathbb V \to \mathbb V\) be a linear transformation. A scalar
+        \(\lambda \in \mathbb F\) is called an <strong>eigenvalue</strong> of \(T\) if there
+        exists a nonzero vector \(\mathbf v \in \mathbb V\) such that
       </p>
-
+      <p class="equation">\[ T(\mathbf v) = \lambda \mathbf v \]</p>
       <p>
-        Below is the formal definition of Eigenvalues and Eigenvectors.
+        Any nonzero vector \(\mathbf v \in \mathbb V\) satisfying this equation
+        is called an <strong>eigenvector</strong> of \(T\)
+        corresponding to the eigenvalue \(\lambda\).
       </p>
+    </div>
 
-      <div class="definition-box">
-        <p>
-          <strong class="DEF">Definition:</strong>
-          Suppose \(\mathbb V\) is a vector space over a field
-          \(\mathbb F\). Let \(T:\mathbb V \to \mathbb V\) be a linear
-          transformation. A scalar \(\lambda \in \mathbb F\) is called an
-          <strong>eigenvalue</strong> of \(T\) if there exists a nonzero
-          vector \(\mathbf v \in \mathbb V\) such that
-        </p>
+    <p>
+      The set of all vectors satisfying
+      \(T(\mathbf v)=\lambda\mathbf v\), including the zero vector, forms a
+      subspace called the <strong>eigenspace</strong> corresponding to \(\lambda\).
+      In other words, it is the kernel of \(T-\lambda I_{\mathbb V}\):
+      \[
+      E_\lambda(T)
+      =
+      \ker(T-\lambda I_{\mathbb V}).
+      \]
+    </p>
 
-        <p class="equation">
-          \[ T(\mathbf v) = \lambda \mathbf v \]
-        </p>
+    <h3>Equation for the Eigenvalues</h3>
 
-        <p>
-          Any nonzero vector \(\mathbf v \in \mathbb V\) satisfying this
-          equation is called an <strong>eigenvector</strong> of \(T\)
-          corresponding to the eigenvalue \(\lambda\).
-        </p>
+    <p>
+      Let \(T: \mathbb V \to \mathbb V\) be a linear transformation, where
+      \(\mathbb V\) is a finite-dimensional vector space over a field
+      \(\mathbb F\), with \(\dim(\mathbb V)=n\).
+    </p>
 
-        <p>
-          For a given eigenvalue \(\lambda\), the set consisting of the zero
-          vector and all eigenvectors corresponding to \(\lambda\) is called
-          the <strong>eigenspace</strong> of \(T\), denoted by
-          \(E_\lambda(T)\):
-        </p>
+    <p>
+      We are interested in calculating the eigenvalues and eigenvectors
+      associated with \(T: \mathbb V \to \mathbb V\). Since we are in a
+      finite-dimensional space, we can choose a basis and represent \(T\) using a
+      matrix \(A \in \mathbb{F}^{n \times n}\). The matrix will allow us
+      to represent the transformation, and using that we will be able to
+      compute the eigenvalues and eigenvectors.
+    </p>
 
-        <p class="equation">
-          \[
-          E_\lambda(T)
-          =
-          \{\mathbf v \in \mathbb V :
-          T(\mathbf v) = \lambda \mathbf v\}.
-          \]
-        </p>
+    <p>
+      Assume \(A \in \mathbb{F}^{n \times n}\) is the matrix representing a linear transformation
+      \(T:\mathbb V \to \mathbb V\) relative to a chosen basis. Let
+      \(\mathbf v\in\mathbb V\) be an eigenvector, and let
+      \(\mathbf x=[\mathbf v]\in\mathbb F^n\) be its coordinate vector
+      relative to that basis. Then we can write:
+      \[
+      A\mathbf x = \lambda \mathbf x
+      \]
+      As you can see, we can rearrange the equation. We can take the right-hand side to
+      the left and then we get:
+      \[
+      A\mathbf x - \lambda \mathbf x = \mathbf{0}
+      \]
+      This can be written as:
+      \[
+      \left(A - \lambda \mathbb{I}\right)\mathbf x =
+      \mathbf{0}
+      \]
+      Here \(\mathbb{I}\) is the identity matrix. We had to do that
+      because \(\lambda\) is a scalar, so it does not make sense to subtract a
+      scalar from a matrix. Also, \(\lambda \mathbf x = \lambda \mathbb{I}\mathbf x\),
+      so \((\lambda \mathbb{I})\mathbf x\) is the same thing.
+    </p>
 
-        <p>
-          For a square matrix \(A \in \mathbb F^{n \times n}\), the same
-          definition is written as follows: a scalar
-          \(\lambda \in \mathbb F\) is an eigenvalue of \(A\) if there exists
-          a nonzero vector \(\mathbf x \in \mathbb F^n\) such that
-        </p>
+    <p>
+      Alright, now that we have the equation
+      \(\left(A - \lambda \mathbb{I}\right)\mathbf x = \mathbf{0}\),
+      we can see that the coordinate vector \(\mathbf x\) belongs to the
+      <strong>null space</strong> of \(\left(A - \lambda \mathbb{I}\right)\).
+      In fact, the entire eigenspace, expressed in coordinates, is the null space:
+      \[
+      E_\lambda(A)
+      =
+      \operatorname{Null}\left(A - \lambda \mathbb{I}\right).
+      \]
+      Since \(\mathbf x\) is a nonzero vector in this null space, the null
+      space is nontrivial. That implies that the determinant of
+      \(\left(A - \lambda \mathbb{I}\right)\) must be zero. This is because a
+      square matrix has determinant zero exactly when its null space is
+      nontrivial. Hence:
+      \[
+      \boxed{\det\left(A - \lambda \mathbb{I}\right) = 0}
+      \]
+      This is the equation for eigenvalues. This will allow us to calculate the
+      eigenvalues associated with the transformation matrix.
 
-        <p class="equation">
-          \[ A\mathbf x = \lambda \mathbf x \]
-        </p>
+      We call
+      \[
+      p_A(\lambda)=\det\left(A-\lambda\mathbb I\right)
+      \]
+      the characteristic polynomial of \(A\), using this sign convention.
+      Solving \(p_A(\lambda)=0\) gives the eigenvalues that lie in the
+      underlying scalar field. Using the solutions for the eigenvalues, we can
+      substitute them into the equation
+      \(\left(A - \lambda \mathbb{I}\right)\mathbf x = \mathbf{0}\)
+      and solve for \(\mathbf x\) to find the coordinate representations of
+      the eigenvectors.
+    </p>
 
-        <p>
-          Any such nonzero vector \(\mathbf x\) is an
-          <strong>eigenvector</strong> of \(A\) corresponding to
-          \(\lambda\).
-        </p>
-      </div>
+    <p>
+      I believe it is the best time for me to show you an example that will
+      teach you how the process works.
+    </p>
 
-      <h3>Equation for the Eigenvalues</h3>
-
-      <p>
-        Let \(T: \mathbb V \to \mathbb V\) be a linear transformation, where
-        \(\mathbb V\) is a finite-dimensional vector space over a field
-        \(\mathbb F\), with \(\dim(\mathbb V)=n\).
-      </p>
-
-      <p>
-        We are interested in calculating the eigenvalues and eigenvectors
-        associated with \(T\). Since we are working in a finite-dimensional
-        vector space, we can choose a basis \(\mathcal B\) and represent
-        \(T\) using a matrix
-        \(A \in \mathbb F^{n \times n}\). This matrix will allow us to
-        represent the transformation, and using it we will be able to compute
-        the eigenvalues and eigenvectors.
-      </p>
-
-      <p>
-        Let \(A\) be the matrix representing \(T\) with respect to the chosen
-        basis \(\mathcal B\). For a vector
-        \(\mathbf v \in \mathbb V\), let
-        \(\mathbf x = [\mathbf v]_{\mathcal B}\) be its coordinate
-        representation with respect to \(\mathcal B\).
-        If \(\mathbf v\) is an eigenvector of \(T\), then
-        \[
-        A\mathbf x = \lambda \mathbf x.
-        \]
-        Notice we can rearrange the equation. We can take the right-hand
-        side to the left, and then we get:
-        \[
-        A\mathbf x - \lambda \mathbf x = \mathbf 0.
-        \]
-        This can be written as:
-        \[
-        \left(A - \lambda I_n\right)\mathbf x = \mathbf 0.
-        \]
-        Here \(I_n\) is the \(n \times n\) identity matrix. We had to do that
-        because \(\lambda\) is a scalar, so it does not make sense to
-        subtract a scalar directly from a matrix. Also,
-        \(\lambda\mathbf x = \lambda I_n\mathbf x\), so
-        \((\lambda I_n)\mathbf x\) is the same thing.
-      </p>
-
-      <p>
-        Alright, now that we have the equation
-        \[
-        \left(A-\lambda I_n\right)\mathbf x = \mathbf 0,
-        \]
-        notice that the coordinate vector \(\mathbf x\) belongs to the
-        <strong>null space</strong> of
-        \(\left(A-\lambda I_n\right)\). In fact, the eigenspace of the
-        matrix \(A\), which represents the eigenspace of \(T\) in the
-        chosen basis, is the null space:
-        \[
-        E_\lambda(A)
-        =
-        \operatorname{Null}\left(A-\lambda I_n\right).
-        \]
-        More precisely,
-        \[
-        E_\lambda(A)
-        =
-        \{[\mathbf v]_{\mathcal B} :
-        \mathbf v \in E_\lambda(T)\}.
-        \]
-        Since \(\mathbf x\) is a nonzero vector in this null space, the null
-        space is nontrivial. That implies that the determinant of
-        \(\left(A-\lambda I_n\right)\) must be zero. This is because a
-        square matrix has determinant zero exactly when its null space is
-        nontrivial. Hence:
-        \[
-        \boxed{\det\left(A-\lambda I_n\right)=0}
-        \]
-      </p>
-
-      <p>
-        This is the equation for the eigenvalues. It will allow us to
-        calculate the eigenvalues associated with the transformation matrix.
-        We can equivalently write this equation as
-        \[
-        \det\left(\lambda I_n-A\right)=0.
-        \]
-        We define the characteristic polynomial of \(A\) as
-        \[
-        p_A(t)=\det\left(tI_n-A\right).
-        \]
-        Therefore, the eigenvalues of \(T\) over \(\mathbb F\) are precisely
-        the roots of \(p_A(t)\) that lie in \(\mathbb F\).
-      </p>
-
-      <p>
-        Depending on the underlying field, the characteristic polynomial
-        may not have any roots in that field. For example, a real matrix
-        does not necessarily have real eigenvalues.
-      </p>
-
-      <p>
-        Once we find an eigenvalue \(\lambda\), we can substitute it into
-        \[
-        \left(A-\lambda I_n\right)\mathbf x = \mathbf 0
-        \]
-        and solve for \(\mathbf x\). The nonzero solutions give us the
-        coordinate representations of the eigenvectors, while the entire
-        solution space (including the zero vector) gives us the eigenspace.
-      </p>
-
-      <p>
-        I believe it is the best time for me to show you an example that will
-        teach you how the process works.
-      </p>
 
 
       
