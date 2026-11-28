@@ -305,27 +305,26 @@
 
 
       
+      
       <div class="cm-example-card">
         <div class="cm-labels-row">
           <div class="cm-badge cm-badge--example">EXAMPLE</div>
         </div>
-
         <p>
           Let \(T: \mathbb R^2 \to \mathbb R^2\) be the linear transformation
           defined by \(T(x, y) = (2x+y, x+2y)\). Find the eigenvectors and
           eigenvalues associated with \(T\).
         </p>
         <br />
-
         <p>
-          Using the standard basis for the domain and codomain spaces, we get the
+          Using the standard basis for the domain and codomain space, we get the
           following matrix associated with \(T\):
           \[
           A = \begin{pmatrix} 2 & 1\\ 1 & 2 \end{pmatrix}
           \]
-          Now, if we use the eigenvalue equation, we get:
+          Now if we use the eigenvalue equation, we get:
           \[
-          \det\left(A - \lambda I_2\right)
+          \det\left(A - \lambda \mathbb{I}\right)
           =
           \det\begin{pmatrix}
           2-\lambda & 1\\
@@ -341,23 +340,22 @@
           \end{pmatrix}
           = (2-\lambda)^2 - 1 = 0
           \]
-          Notice this is a second-order characteristic polynomial equation.
+          As you can see, this gives us a second-degree characteristic equation.
           Solving it gives us two solutions:
           \[
           \boxed{\lambda_1 = 3, \quad \lambda_2 = 1}
           \]
-          Meaning that for this transformation, we have two different
-          eigenvalues. Now that we have the eigenvalues, it is time for us to
-          find the eigenvectors.
+          meaning that for this transformation we have two different eigenvalues.
+          Now that we have the eigenvalues, it is time for us to find the
+          eigenvectors.
           \[
-          \left(A - \lambda I_2\right)\mathbf x = \mathbf 0
+          \left(A - \lambda \mathbb{I}\right)\mathbf x = \mathbf 0
           \]
-          Now, if we substitute the values of \(\lambda\), we will get the
-          associated eigenvectors for each eigenvalue.
-
-          For \(\lambda_1 = 3\):
+          Now if we set values for \(\lambda\), we will get the associated
+          eigenvectors for that eigenvalue. For \(\lambda_1 = 3\):
           \[
-          A - 3I_2 =
+          A - 3\mathbb{I}
+          =
           \begin{pmatrix} 2 & 1\\ 1 & 2 \end{pmatrix}
           -
           \begin{pmatrix} 3 & 0\\ 0 & 3 \end{pmatrix}
@@ -371,7 +369,7 @@
           =
           \begin{pmatrix} 0 \\ 0 \end{pmatrix}
           \]
-          Using matrix multiplication, we get:
+          Using matrix multiplication we get:
           \[
           \begin{pmatrix} -x+y \\ x-y \end{pmatrix}
           =
@@ -379,77 +377,66 @@
           \]
           This corresponds to the following system of equations:
           \[
-          -x+y=0, \quad x-y=0
+          -x+y = 0, \quad x-y=0
           \]
-          These are exactly the same equation, and they simplify to:
+          These two equations are equivalent, and they simplify to:
           \[
           x=y
           \]
-          This means that every nonzero vector whose \(x\) and \(y\)
-          coordinates are equal is an eigenvector of \(T\) corresponding to
+          Therefore, any nonzero vector whose \(x\) and \(y\) coordinates are
+          the same is an eigenvector of \(T\) corresponding to
           \(\lambda_1=3\). The line \(y=x\) is the \(45^\circ\) line on the
-          \(xy\)-plane. Therefore, the eigenspace corresponding to
-          \(\lambda_1=3\) is:
+          \(xy\)-plane, so all the nonzero multiples of the vector
           \[
-          E_3(T)
+          \mathbf x_{\lambda_1} =
+          \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+          \]
+          are eigenvectors associated with the eigenvalue \(\lambda_1 = 3\).
+          The entire eigenspace also includes the zero vector, and can be
+          written as:
+          \[
+          E_{\lambda_1}(A)
           =
-          \left\{
-          c\begin{pmatrix}1\\1\end{pmatrix}
-          : c\in\mathbb R
+          \operatorname{span}\left\{
+          \begin{pmatrix} 1 \\ 1 \end{pmatrix}
           \right\}
           \]
-          However, the eigenvectors are all the nonzero vectors in this
-          eigenspace. Thus, all nonzero multiples of
-          \[
-          \mathbf x_{\lambda_1}
-          =
-          \begin{pmatrix}1\\1\end{pmatrix}
-          \]
-          are eigenvectors associated with the eigenvalue
-          \(\lambda_1=3\).
         </p>
-
         <p>
-          Doing the same for the eigenvalue \(\lambda_2=1\), we get the
+          Doing the same for the eigenvalue \(\lambda_2 = 1\), we get the
           equation:
           \[
-          x+y=0 \implies y=-x.
+          x+y = 0 \implies y = -x.
           \]
-          This means that every nonzero vector whose coordinates satisfy
-          \(y=-x\) is an eigenvector corresponding to \(\lambda_2=1\).
-          The eigenspace is therefore:
+          That means every nonzero multiple of the vector
           \[
-          E_1(T)
+          \mathbf x_{\lambda_2} =
+          \begin{pmatrix} 1 \\ -1 \end{pmatrix}
+          \]
+          is also an eigenvector for \(T\). The entire eigenspace is:
+          \[
+          E_{\lambda_2}(A)
           =
-          \left\{
-          c\begin{pmatrix}1\\-1\end{pmatrix}
-          : c\in\mathbb R
+          \operatorname{span}\left\{
+          \begin{pmatrix} 1 \\ -1 \end{pmatrix}
           \right\}
           \]
-          Hence, all nonzero multiples of the vector
-          \[
-          \mathbf x_{\lambda_2}
-          =
-          \begin{pmatrix}1\\-1\end{pmatrix}
-          \]
-          are eigenvectors for \(T\).
         </p>
-
         <p>
-          Below we show the animation. You can see how the images of the
-          eigenvectors remain on the same lines that they originally span.
-          In other words, these lines are invariant under the transformation.
-          The first eigenvector is scaled by a factor of \(3\), while the
-          second eigenvector remains unchanged because its eigenvalue is
-          \(1\).
+          Below we show the animation, and you can see how the image of each
+          eigenvector is a scalar multiple of the original vector. This means
+          that each eigenvector remains on the line that it spans, and the
+          corresponding line remains invariant under the transformation.
+          In our example, the first eigenvector gets scaled by a factor of
+          \(3\), while the second one does not change at all because its
+          eigenvalue is \(1\).
         </p>
-
         <div class="Animation">
           <div class="Cont_ent">
             <figure class="media">
               <img
                 src="/LibPhyMT_mu/Main/Chapters/Chapter-3/Vec_Les_7/Images/eig_2.png"
-                alt="Manim rendering showing linear combination of vectors"
+                alt="Manim rendering showing eigenvectors under a linear transformation"
                 loading="lazy"
               />
             </figure>
@@ -473,13 +460,13 @@
             </figure>
           </div>
         </div>
-
         <p>
-          This example should give you a core insight into what eigenvectors
+          This example should give you core insight into what eigenvectors
           actually are and how we can calculate them and the eigenvalues
           associated with them.
         </p>
       </div>
+
 
 
       <p>
