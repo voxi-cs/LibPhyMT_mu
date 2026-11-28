@@ -469,28 +469,37 @@
 
 
 
+      
       <p>
         So to compute eigenvalues and eigenvectors, we take the following steps:
       </p>
 
       <ul>
         <li>
-          <p>Find the determinant of \(\mathbf A - \lambda \mathbb I\).</p>
-        </li>
-        <li>
           <p>
-            <strong>Eigenvalues</strong> Find the roots of the characteristic
-            polynomial which we got from the equation \(\det\left(\mathbf A -
-            \lambda \mathbb I\right) = 0\). The roots that lie in the underlying
-            scalar field are the eigenvalues.
+            Find the determinant of \(\mathbf A - \lambda \mathbb I\) and set it
+            equal to zero:
+            \[
+            \det\left(\mathbf A-\lambda\mathbb I\right)=0.
+            \]
           </p>
         </li>
         <li>
           <p>
-            <strong>Eigenvectors</strong> Substitute the eigenvalues \(\lambda\)
-            individually into the equation \( \left(\mathbf A - \lambda \mathbb
-            I\right) \mathbf{x} = \mathbf 0\) and solve for \(\mathbf x\) to
-            find the eigenvectors associated with each eigenvalue.
+            <strong>Eigenvalues:</strong> Find the roots of the characteristic
+            polynomial which we got from the equation
+            \(\det\left(\mathbf A-\lambda\mathbb I\right)=0\).
+            The roots that lie in the underlying scalar field are the eigenvalues.
+          </p>
+        </li>
+        <li>
+          <p>
+            <strong>Eigenvectors:</strong> Substitute the eigenvalues \(\lambda\)
+            individually into the equation
+            \(\left(\mathbf A-\lambda\mathbb I\right)\mathbf x=\mathbf 0\)
+            and solve for \(\mathbf x\) to find the eigenvectors associated with
+            each eigenvalue. Remember that the zero vector is not an eigenvector,
+            so we take the nonzero solutions.
           </p>
         </li>
       </ul>
@@ -501,6 +510,7 @@
         topic, which we will do in the next lesson. Let us first, in this
         section, build the foundations.
       </p>
+
       <p>
         I would like to show you a few more examples, but first I need to
         introduce a few facts about
@@ -510,160 +520,342 @@
       </p>
 
       <div class="equation-type2">
+        <h4>
+          Theorem: Eigenvectors Corresponding to Distinct Eigenvalues Are
+          Linearly Independent.
+        </h4>
         <p>
           Let \(T: \mathbb V \to \mathbb V\) be a linear transformation on a
           vector space over \(\mathbb F\), and assume
-          \(\lambda_1,\lambda_2, \dots,\lambda_m\) are the distinct
-          eigenvalues of \(T\). For each \(\lambda_i\), let \(\mathbf v_i\) be
-          an associated eigenvector. Then \(\mathbf v_1,\mathbf v_2,\dots,
-          \mathbf v_m\) are linearly independent vectors.
+          \(\lambda_1,\lambda_2,\dots,\lambda_m\) are distinct
+          eigenvalues of \(T\). For each \(\lambda_i\), let
+          \(\mathbf v_i\) be an associated eigenvector. Then
+          \(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_m\) are linearly
+          independent vectors.
         </p>
-        <h4>Proof: Eigenvectors of \(T\) are Linearly Independent.</h4>
+
+        <h4>Proof:</h4>
         <p>
           Assume \(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_m\) are linearly
           dependent, and let \(k\) be the smallest index for which
           \(\mathbf v_k\) can be represented as a linear combination of all the
-          previous vectors before it. That means: \[ \mathbf v_k = c_1 \mathbf v_1+c_2\mathbf
-          v_2+\dots+c_{k-1}\mathbf v_{k-1} \] where \(c_i \in \mathbb F\). Or
-          you may also write that \(\mathbf v_k \in \text{span}(\mathbf
-          v_1,\mathbf v_2,\dots,\mathbf v_{k-1})\).
+          previous vectors before it. That means:
+          \[
+          \mathbf v_k =
+          c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_{k-1}\mathbf v_{k-1}
+          \]
+          where \(c_i\in\mathbb F\). Or you may also write that
+          \[
+          \mathbf v_k\in
+          \operatorname{span}(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_{k-1}).
+          \]
         </p>
+
         <p>
-          If we now multiply both sides of the equation by \(\lambda_k\), we
-          get: \[ \lambda_k \mathbf v_k = c_1 \lambda_k \mathbf v_1+c_2
-          \lambda_k \mathbf v_2+\dots+c_{k-1} \lambda_k \mathbf v_{k-1} \]
+          Now if we apply the linear transformation \(T\) to both sides of
+          the original equation, we get:
+          \[
+          T(\mathbf v_k)
+          =
+          c_1T(\mathbf v_1)+c_2T(\mathbf v_2)+\dots+
+          c_{k-1}T(\mathbf v_{k-1})
+          \]
+          Since each \(\mathbf v_i\) is an eigenvector, this becomes:
+          \[
+          \lambda_k\mathbf v_k
+          =
+          c_1\lambda_1\mathbf v_1+c_2\lambda_2\mathbf v_2+\dots+
+          c_{k-1}\lambda_{k-1}\mathbf v_{k-1}
+          \]
         </p>
+
         <p>
-          Now if we apply the linear transformation \(T\) on both sides of the
-          equation, we get: \[ T(\mathbf v_k) = c_1 T(\mathbf v_1)+c_2 T(\mathbf
-          v_2)+\dots+c_{k-1} T(\mathbf v_{k-1}) \] Since each \(\mathbf v_i\) is
-          an eigenvector, this becomes: \[ \lambda_k \mathbf v_k = c_1 \lambda_1
-          \mathbf v_1+c_2 \lambda_2 \mathbf v_2+\dots+c_{k-1}
-          \lambda_{k-1}\mathbf v_{k-1} \]
+          Now, if we multiply the original equation by \(\lambda_k\), we get:
+          \[
+          \lambda_k\mathbf v_k
+          =
+          c_1\lambda_k\mathbf v_1+c_2\lambda_k\mathbf v_2+\dots+
+          c_{k-1}\lambda_k\mathbf v_{k-1}
+          \]
+          Subtracting the two equations gives us:
+          \[
+          \mathbf 0 =
+          c_1(\lambda_k-\lambda_1)\mathbf v_1+
+          c_2(\lambda_k-\lambda_2)\mathbf v_2+\dots+
+          c_{k-1}(\lambda_k-\lambda_{k-1})\mathbf v_{k-1}
+          \]
         </p>
-        <p>
-          Subtracting both equations gives us: \[ \mathbf 0 = c_1
-          (\lambda_k-\lambda_1) \mathbf v_1+c_2 (\lambda_k-\lambda_2) \mathbf
-          v_2+\dots+c_{k-1} (\lambda_k-\lambda_{k-1})\mathbf v_{k-1} \]
-        </p>
+
         <p>
           Since \(k\) is where the linear dependence first appears, all
           the vectors before it must be linearly independent. What that means
-          is that the above equation is only possible when the constants \(c_i
-          (\lambda_k-\lambda_i)\) are all zero. But remember, we assumed that
-          all eigenvalues are distinct, so \(\lambda_k-\lambda_i\) cannot be
-          zero. That implies all the \(c_i\)'s are zero. There is one big issue
-          with that: look at the equation of \(\mathbf v_k\). If all \(c_i\)'s
-          are zero, that would mean \(\mathbf v_k = \mathbf 0\), which is not
-          possible since zero vectors cannot be eigenvectors. That implies our
-          original assumption of \(\mathbf v_1, \dots, \mathbf v_m\) being
-          linearly dependent is wrong. Hence,
-          <strong>eigenvectors must be linearly independent</strong>.
+          is that the above equation is only possible when the constants
+          \(c_i(\lambda_k-\lambda_i)\) are all zero. But remember, we assumed
+          that all eigenvalues are distinct, so \(\lambda_k-\lambda_i\) cannot
+          be zero. That implies all the \(c_i\)'s are zero. There is one big
+          issue with that: look at the original equation of \(\mathbf v_k\).
+          If all \(c_i\)'s are zero, that would mean
+          \(\mathbf v_k=\mathbf 0\), which is not possible since zero vectors
+          cannot be eigenvectors. That implies our original assumption of
+          \(\mathbf v_1,\dots,\mathbf v_m\) being linearly dependent is wrong.
+          Hence,
+          <strong>eigenvectors corresponding to distinct eigenvalues must be
+          linearly independent.</strong>
         </p>
         <span class="qed"></span>
       </div>
 
       <p>
         There are two more things we want to talk about and prove. This might
-        not be very obvious, but the product of the eigenvalues of an \(n \times
-        n\) matrix is the determinant of that matrix, and the sum of all the
-        eigenvalues is the same as the trace of that matrix, when the eigenvalues
-        are counted with algebraic multiplicity and the characteristic polynomial
-        splits over the underlying field. These two facts will be very handy in
-        certain cases. We are now going to prove them.
+        not be very obvious, but the product of the eigenvalues of an
+        \(n\times n\) matrix is the determinant of that matrix, and the sum
+        of all the eigenvalues is the same as the trace of that matrix, when
+        the characteristic polynomial splits over the underlying field and
+        the eigenvalues are counted with algebraic multiplicity. These two
+        facts will be very handy in certain cases. We are now going to prove
+        them.
       </p>
 
       <div class="equation-type2">
         <h4>
-          Proof: Product Of The Eigenvalues Of An \(n \times n\) Matrix Is Equal
-          To The Determinant Of The Matrix, \(\det(\mathbf A)=
-          \prod\limits_{i=1}^{n} \lambda_i\), with eigenvalues counted with
-          algebraic multiplicity.
+          Theorem: Product of the Eigenvalues of an \(n\times n\) Matrix Is
+          Equal to the Determinant of the Matrix,
+          \(\det(\mathbf A)=\prod\limits_{i=1}^{n}\lambda_i\).
         </h4>
+
         <p>
-          Assume \(\mathbf A\) is an \(n \times n\) matrix over a field in which
-          its characteristic polynomial splits, and let
-          \(\lambda_1,\dots,\lambda_n\) be its eigenvalues, counted with
+          Assume \(\mathbf A\) is an \(n\times n\) matrix over a field
+          \(\mathbb F\) in which its characteristic polynomial splits, and
+          let \(\lambda_1,\dots,\lambda_n\) be its eigenvalues, counted with
           algebraic multiplicity. Then what we want to prove is:
-          \[ \det(\mathbf A)=\prod\limits_{i=1}^{n} \lambda_i \]
+          \[
+          \det(\mathbf A)=\prod\limits_{i=1}^{n}\lambda_i
+          \]
+        </p>
+
+        <h4>Proof:</h4>
+        <p>
           Let \(P_A(t)\) be the characteristic polynomial of \(\mathbf A\).
           We can write it as:
-          \[ P_A(t) = \det(t\mathbb I - \mathbf A) \] Notice \(P_A\) is
-          monic of degree \(n\). What that means is that in this polynomial,
-          \(t\) has the highest power \(n\), which is \(t^n\), and it has
-          coefficient \(1\). Meaning: \[ P_A(t) = t^n + \text{lower degree
-          terms} \] This is because: \[ t\mathbb I-\mathbf A= \begin{pmatrix}
-          t-a_{11} & -a_{12} & \cdots & -a_{1n} \\ -a_{21} & t-a_{22} & \cdots &
-          -a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ -a_{n1} & -a_{n2} &
-          \cdots & t-a_{nn} \end{pmatrix} \] Now if we apply the determinant
-          formula, we get: \[ \det(t\mathbb I - A) = \sum_{\sigma \in S_n}
-          \operatorname{sgn}(\sigma) \prod_{i=1}^n (tI - A)_{i, \sigma(i)} \]
-          Now we need to see where the term \(t^n\) comes from. Notice that in
-          each row, only the diagonal entry has the term \(t\) in it, so to get
-          \(t^n\) we need a contribution from every row's diagonal entry. So to
-          get \(t^n\), we must choose \(t-a_{ii}\), which corresponds to
-          \(\sigma(i)=i\). From that we get: \[ \prod_{i=1}^n (t-a_{ii}) = t^n +
-          \text{lower degree terms} \] Anyway, we know the equation for
-          eigenvalues is: \[ \det(\mathbf A - \lambda \mathbb I) = 0 \] We can
-          write this as: \[ \det(\lambda\mathbb I - A ) = (-1)^n \det(\mathbf A
-          - \lambda \mathbb I) \] We told you that \(P_A(t)\) is a degree \(n\)
-          monic polynomial, and we know it can be factorized as: \[ P_A(t) =
-          \prod_{i=1}^n (t-\lambda_i) \] Now let us choose \(t=0\). We choose
-          that specific value of \(t\) so that we can get rid of \(\mathbb I\).
-          It is alright if we choose some other value of \(t\), but then we will
-          not get the determinant of \(\mathbf A\), which is what we are after.
-          So: \[ P_A(0) = \prod_{i=1}^n (0-\lambda_i) = \prod_{i=1}^n
-          (-\lambda_i) = (-1)^n \prod_{i=1}^n \lambda_i \] Now doing it
-          similarly again: \[ P_A(0) = \det(0 \cdot \mathbb I - \mathbf A) =
-          \det(-\mathbf A) = (-1)^n \det(\mathbf A) \] Equating both, we get: \[
-          (-1)^n \det(\mathbf A) = (-1)^n \prod_{i=1}^n \lambda_i \] Eliminating
-          \((-1)^n\) from both sides, we get: \[ \boxed{\det(\mathbf A) =
-          \prod_{i=1}^n \lambda_i} \]
+          \[
+          P_A(t)=\det(t\mathbb I-\mathbf A)
+          \]
+          As you can see, \(P_A\) is a monic polynomial of degree \(n\).
+          What that means is that in this polynomial, \(t\) has the highest
+          power \(n\), which is \(t^n\), and it has coefficient \(1\).
+          Meaning:
+          \[
+          P_A(t)=t^n+\text{lower degree terms}
+          \]
+          This is because:
+          \[
+          t\mathbb I-\mathbf A=
+          \begin{pmatrix}
+          t-a_{11} & -a_{12} & \cdots & -a_{1n}\\
+          -a_{21} & t-a_{22} & \cdots & -a_{2n}\\
+          \vdots & \vdots & \ddots & \vdots\\
+          -a_{n1} & -a_{n2} & \cdots & t-a_{nn}
+          \end{pmatrix}
+          \]
+          Now if we apply the determinant formula, we get:
+          \[
+          \det(t\mathbb I-\mathbf A)
+          =
+          \sum_{\sigma\in S_n}
+          \operatorname{sgn}(\sigma)
+          \prod_{i=1}^{n}(t\mathbb I-\mathbf A)_{i,\sigma(i)}
+          \]
+          Now we need to see where the term \(t^n\) comes from.
+          In each row, only the diagonal entry has the term \(t\) in it.
+          So to get \(t^n\), we need a contribution from every row's
+          diagonal entry. This corresponds to the identity permutation
+          \(\sigma(i)=i\). Every non-identity permutation moves at least
+          two indices, so its corresponding determinant term contains
+          at least two off-diagonal entries, which do not contain \(t\).
+          Therefore, no non-identity permutation can contribute a term
+          of degree \(n\). From the identity permutation we get:
+          \[
+          \prod_{i=1}^{n}(t-a_{ii})
+          =
+          t^n+\text{lower degree terms}
+          \]
+          Hence, the characteristic polynomial is monic of degree \(n\).
+        </p>
+
+        <p>
+          Anyway, we know the equation for eigenvalues is:
+          \[
+          \det(\mathbf A-\lambda\mathbb I)=0
+          \]
+          We can write this as:
+          \[
+          \det(\lambda\mathbb I-\mathbf A)
+          =
+          (-1)^n\det(\mathbf A-\lambda\mathbb I)
+          \]
+          Therefore, the roots of \(P_A(t)\) are precisely the eigenvalues
+          of \(\mathbf A\). Since the characteristic polynomial splits over
+          \(\mathbb F\), and the eigenvalues are counted with algebraic
+          multiplicity, we can factorize it as:
+          \[
+          P_A(t)=\prod_{i=1}^{n}(t-\lambda_i)
+          \]
+        </p>
+
+        <p>
+          Now let us choose \(t=0\). We choose that specific value of \(t\)
+          so that we can get rid of \(\mathbb I\). It is alright if we choose
+          some other value of \(t\), but then we will not get the determinant
+          of \(\mathbf A\), which is what we are after. So:
+          \[
+          P_A(0)
+          =
+          \prod_{i=1}^{n}(0-\lambda_i)
+          =
+          \prod_{i=1}^{n}(-\lambda_i)
+          =
+          (-1)^n\prod_{i=1}^{n}\lambda_i
+          \]
+          Now doing it similarly again:
+          \[
+          P_A(0)
+          =
+          \det(0\cdot\mathbb I-\mathbf A)
+          =
+          \det(-\mathbf A)
+          =
+          (-1)^n\det(\mathbf A)
+          \]
+          Equating both, we get:
+          \[
+          (-1)^n\det(\mathbf A)
+          =
+          (-1)^n\prod_{i=1}^{n}\lambda_i
+          \]
+          Eliminating \((-1)^n\) from both sides, we get:
+          \[
+          \boxed{\det(\mathbf A)=\prod_{i=1}^{n}\lambda_i}
+          \]
         </p>
         <span class="qed"></span>
       </div>
+
       <div class="equation-type2">
         <h4>
-          Proof: Sum of the Eigenvalues of an \(n \times n\) Matrix Is Equal to
-          the Trace of the Matrix, \(\mathrm{tr}(\mathbf A) =
-          \sum\limits_{i=1}^{n} \lambda_i\), with eigenvalues counted with
-          algebraic multiplicity.
+          Theorem: Sum of the Eigenvalues of an \(n\times n\) Matrix Is
+          Equal to the Trace of the Matrix,
+          \(\mathrm{tr}(\mathbf A)=\sum\limits_{i=1}^{n}\lambda_i\).
         </h4>
 
         <p>
-          Under the same assumption that the characteristic polynomial splits
-          over the underlying field, let \(\lambda_1,\dots,\lambda_n\) denote
-          the eigenvalues counted with algebraic multiplicity.
+          Assume \(\mathbf A\) is an \(n\times n\) matrix over a field
+          \(\mathbb F\) in which its characteristic polynomial splits, and
+          let \(\lambda_1,\dots,\lambda_n\) denote its eigenvalues counted
+          with algebraic multiplicity.
         </p>
+
+        <h4>Proof:</h4>
         <p>
-          We have seen in previous lessons that the standard determinant
-          expansion is: \[ \det(t\mathbb I - \mathbf A) = t^n -
-          \mathrm{tr}(\mathbf A)t^{n-1} + \dots \] From the previous proof, we
-          can look at the characteristic polynomial and notice that the
-          \(t^{n-1}\) term has coefficient \(-\sum\limits_{i=1}^{n} \lambda_i\).
-          If you do not see how, look at the case with two eigenvalues: \[
-          (t-\lambda_1)(t-\lambda_2)=t^2-(\lambda_1+\lambda_2)t+\lambda_1\lambda_2,
-          \] and then repeat the same idea by multiplying by \(t-\lambda_3\). We
-          then get: \[ (t-\lambda_1)(t-\lambda_2)(t-\lambda_3) = t^3 -
-          (\lambda_1+\lambda_2+\lambda_3)t^2 +
-          (\lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_2\lambda_3)t -
-          \lambda_1\lambda_2\lambda_3. \] This continues for all \(n\).
+          We have:
+          \[
+          \det(t\mathbb I-\mathbf A)
+          =
+          t^n-\mathrm{tr}(\mathbf A)t^{n-1}+\dots
+          \]
+          Let us see where the coefficient of \(t^{n-1}\) comes from.
+          Using the determinant expansion:
+          \[
+          \det(t\mathbb I-\mathbf A)
+          =
+          \sum_{\sigma\in S_n}
+          \operatorname{sgn}(\sigma)
+          \prod_{i=1}^{n}(t\mathbb I-\mathbf A)_{i,\sigma(i)}
+          \]
+          The identity permutation gives us:
+          \[
+          \prod_{i=1}^{n}(t-a_{ii})
+          \]
+          The coefficient of \(t^{n-1}\) in this product is:
+          \[
+          -\sum_{i=1}^{n}a_{ii}
+          =
+          -\mathrm{tr}(\mathbf A)
+          \]
+          Every non-identity permutation moves at least two indices.
+          Therefore, its corresponding determinant term contains at least
+          two off-diagonal entries, which do not contain \(t\). This means
+          that each such term has degree at most \(n-2\), so none of them
+          can contribute to the coefficient of \(t^{n-1}\).
+          Hence:
+          \[
+          \boxed{
+          \det(t\mathbb I-\mathbf A)
+          =
+          t^n-\mathrm{tr}(\mathbf A)t^{n-1}+\dots
+          }
+          \]
         </p>
 
         <p>
-          So, relating the two equations, we get: \[ \det(t\mathbb I - \mathbf
-          A) = t^n - \mathrm{tr}(\mathbf A)t^{n-1} + \dots = t^n -
-          \left(\sum\limits_{i=1}^{n} \lambda_i\right)t^{n-1} + \dots \] This
-          implies, since both sides are equal as polynomials, that the
-          coefficient of \(t^{n-1}\) must be the same. So that implies: \[
-          \boxed{\mathrm{tr}(\mathbf A) = \sum\limits_{i=1}^{n} \lambda_i} \]
+          From the previous proof, we can factorize the characteristic
+          polynomial as:
+          \[
+          P_A(t)=\prod_{i=1}^{n}(t-\lambda_i)
+          \]
+          We can look at the characteristic polynomial and see that the
+          \(t^{n-1}\) term has coefficient
+          \(-\sum\limits_{i=1}^{n}\lambda_i\).
+          If you do not see how, look at the case with two eigenvalues:
+          \[
+          (t-\lambda_1)(t-\lambda_2)
+          =
+          t^2-(\lambda_1+\lambda_2)t+\lambda_1\lambda_2
+          \]
+          and then repeat the same idea by multiplying by
+          \(t-\lambda_3\). We then get:
+          \[
+          \begin{aligned}
+          (t-\lambda_1)(t-\lambda_2)(t-\lambda_3)
+          ={}&t^3-(\lambda_1+\lambda_2+\lambda_3)t^2\\
+          &+(\lambda_1\lambda_2+\lambda_1\lambda_3+
+          \lambda_2\lambda_3)t\\
+          &-\lambda_1\lambda_2\lambda_3.
+          \end{aligned}
+          \]
+          This continues for all \(n\).
+        </p>
+
+        <p>
+          So, relating the two equations, we get:
+          \[
+          \begin{aligned}
+          \det(t\mathbb I-\mathbf A)
+          &=
+          t^n-\mathrm{tr}(\mathbf A)t^{n-1}+\dots\\
+          &=
+          t^n-
+          \left(\sum_{i=1}^{n}\lambda_i\right)t^{n-1}+\dots
+          \end{aligned}
+          \]
+          This implies, since both sides are equal as polynomials, that
+          the coefficient of \(t^{n-1}\) must be the same. So that implies:
+          \[
+          \boxed{
+          \mathrm{tr}(\mathbf A)
+          =
+          \sum_{i=1}^{n}\lambda_i
+          }
+          \]
         </p>
         <span class="qed"></span>
       </div>
+
       <p>
-        Now that we have everything, let us show a few examples before we finish this lesson and continue
-        about eigenvalues and eigenvectors in the next lesson.
+        Now that we have everything, let us show a few examples before we
+        finish this lesson and continue about eigenvalues and eigenvectors
+        in the next lesson.
       </p>
+
       
       <div class="cm-example-card">
         <div class="cm-labels-row">
