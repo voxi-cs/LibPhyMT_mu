@@ -1,246 +1,340 @@
-/* ─── Navbar ─── */
-.navbar {
+/* ==========================================================
+   LibPhyMT shared navigation
+   The container reserves its height before the HTML fragment
+   arrives, preventing the page from jumping during injection.
+   ========================================================== */
+
+:root {
+  --libphymt-nav-height: 90px;
+  --libphymt-nav-bg: #0b1020;
+  --libphymt-nav-text: rgba(255, 255, 255, 0.92);
+  --libphymt-nav-accent: #8ed8f0;
+}
+
+/* Sticky positioning belongs on the reserved outer container,
+   not on the navbar inside it. */
+#navbar-container {
   position: sticky;
   top: 0;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
   z-index: 1000;
-  /* No overflow:hidden — it would clip the dropdown */
+  display: block;
+  width: 100%;
+  min-height: var(--libphymt-nav-height);
+  isolation: isolate;
+  background: var(--libphymt-nav-bg);
 }
 
-/* ─── Video background (clips itself, not the navbar) ─── */
-.VideoBackground {
+.navbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  height: var(--libphymt-nav-height);
+  box-sizing: border-box;
+  padding: 0 clamp(16px, 2.4vw, 34px);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(112deg, #090e1c 0%, #111a31 48%, #091321 100%);
+  border-bottom: 1px solid rgba(180, 220, 255, 0.12);
+  box-shadow: 0 7px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Always-visible lightweight background; it remains if video is
+   blocked, slow, disabled, or unavailable. */
+.nav-background {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% -80%, rgba(74, 132, 190, 0.25), transparent 62%),
+    radial-gradient(ellipse at 88% 120%, rgba(23, 112, 137, 0.18), transparent 42%),
+    linear-gradient(112deg, #090e1c 0%, #111a31 48%, #091321 100%);
 }
 
-.VideoBackground video {
+.nav-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.9;
-  filter: brightness(0.6) contrast(1.2);
+  opacity: 0;
+  filter: brightness(0.48) contrast(1.12) saturate(0.82);
+  pointer-events: none;
+  transition: opacity 500ms ease;
 }
 
-/* ─── Three-column flex layout ─── */
+.navbar.video-ready .nav-video {
+  opacity: 0.52;
+}
+
 .nav-col {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
-.nav-left   { flex: 1; justify-content: flex-start; padding-left: 20px; }
-.nav-center { flex: 0 0 auto; justify-content: center; }
-.nav-right  { flex: 1; justify-content: flex-end;  padding-right: 20px; }
+.nav-left {
+  grid-column: 1;
+  justify-self: start;
+  justify-content: flex-start;
+}
 
-/* ─── Logo ─── */
+.nav-center {
+  grid-column: 2;
+  justify-self: center;
+  justify-content: center;
+}
+
+.nav-right {
+  grid-column: 3;
+  justify-self: end;
+  justify-content: flex-end;
+}
+
 .Logo {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 385px;
+  height: 55px;
   text-decoration: none;
 }
 
 .Logo img {
-  height: 70px;
-  width: auto;
   display: block;
-  filter: brightness(0.88) contrast(1.2);
+  width: 385px;
+  height: 55px;
+  object-fit: contain;
+  filter: brightness(0.94) contrast(1.08);
 }
 
-/* ─── Desktop nav links ─── */
-.nav-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Desktop links */
+.navbar .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.nav-links a {
+.navbar .nav-links a {
   display: block;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--libphymt-nav-text);
+  font-family: Raleway, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  line-height: 1;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: "Raleway", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 8px;
   white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
-.nav-links a:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: white;
+.navbar .nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* ─── Hamburger button (hidden on desktop) ─── */
+.navbar .nav-links a:focus-visible,
+.mobile-menu a:focus-visible,
+.menu-icon:focus-visible,
+.menu-backdrop:focus-visible {
+  outline: 2px solid var(--libphymt-nav-accent);
+  outline-offset: 3px;
+}
+
+/* Mobile menu button */
 .menu-icon {
   display: none;
+  flex: 0 0 44px;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   width: 44px;
   height: 44px;
   padding: 0;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .menu-icon:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
 .menu-icon .bar {
   display: block;
-  width: 22px;
+  width: 21px;
   height: 2px;
-  background: white;
   border-radius: 2px;
+  background: #fff;
   transform-origin: center;
-  /* gap=6px, bar-height=2px → bar centres 8px apart */
-  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transition: transform 200ms ease, opacity 160ms ease;
 }
 
-/* Animate to × */
-.menu-icon.open .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.menu-icon.open .bar:nth-child(2) { opacity: 0; width: 0; }
-.menu-icon.open .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.menu-icon.open .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
 
-/* ─── Mobile dropdown ─── */
-/* Uses opacity/transform (not display) so CSS transitions work */
+.menu-icon.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-icon.open .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile dropdown: visibility prevents hidden links receiving focus. */
 .mobile-menu {
   position: fixed;
-  top: 70px;   /* matches mobile navbar height */
+  top: var(--libphymt-nav-height);
   left: 0;
   right: 0;
-  z-index: 999;
-
-  background: rgba(8, 10, 22, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  padding: 6px 0 18px;
-
-  /* Hidden state */
+  z-index: 3;
+  max-height: calc(100vh - var(--libphymt-nav-height));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 9px 0 16px;
+  border-bottom: 1px solid rgba(180, 220, 255, 0.13);
+  background: rgba(8, 13, 27, 0.98);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.23);
   opacity: 0;
-  transform: translateY(-10px);
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0s linear 180ms;
 }
 
-.mobile-menu.open {
+.mobile-menu.is-open {
   opacity: 1;
-  transform: translateY(0);
+  visibility: visible;
   pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
 }
 
 .mobile-menu ul {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.mobile-menu li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-.mobile-menu li:last-child { border-bottom: none; }
-
-/* Desktop */
-.nav-links a {
-  display: block;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: "Raleway", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 8px;
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
+.mobile-menu li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
 }
 
-/* Mobile dropdown */
 .mobile-menu a {
   display: block;
-  padding: 15px 28px;
-  color: rgba(255, 255, 255, 0.85);
+  padding: 17px 26px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: Raleway, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-decoration: none;
-  font-family: "Raleway", sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background 0.15s, color 0.15s, padding-left 0.2s;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .mobile-menu a:hover,
 .mobile-menu a:active {
-  background: rgba(255, 255, 255, 0.07);
-  color: white;
-  padding-left: 40px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.075);
 }
 
-/* ─── Tap-outside backdrop ─── */
 .menu-backdrop {
   position: fixed;
-  inset: 0;
-  z-index: 998;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  inset: var(--libphymt-nav-height) 0 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.36);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
 }
 
-.menu-backdrop.open {
+.menu-backdrop.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
-@media screen and (max-width: 900px) {
-  .navbar  { height: 70px; }
-  .Logo img { height: 50px; }
+@media (max-width: 900px) {
+  :root {
+    --libphymt-nav-height: 70px;
+  }
 
-  .menu-icon { display: flex; }
-  .nav-right { display: none; }
+  .navbar {
+    padding: 0 16px;
+  }
 
-  /* ← add this */
-  .nav-center {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
+  .Logo,
+  .Logo img {
+    width: 245px;
+    height: 35px;
+  }
+
+  .menu-icon {
+    display: flex;
+  }
+
+  .nav-right {
+    display: none;
   }
 }
 
-/* Safety: never let mobile dropdown show on wide screens */
-@media screen and (min-width: 901px) {
-  .mobile-menu,
-  .menu-backdrop { display: none !important; }
+@media (max-width: 360px) {
+  .Logo,
+  .Logo img {
+    width: 200px;
+  }
+
+  .navbar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
 }
-.VideoBackground video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.9;
-  filter: brightness(0.6) contrast(1.2);
-  pointer-events: none; /* ← add this */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-video {
+    display: none;
+  }
+
+  .navbar .nav-links a,
+  .menu-icon,
+  .menu-icon .bar,
+  .mobile-menu,
+  .mobile-menu a,
+  .menu-backdrop {
+    transition: none !important;
+  }
 }

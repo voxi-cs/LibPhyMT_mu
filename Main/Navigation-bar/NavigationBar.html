@@ -1,71 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nerko+One&family=Raleway:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
+<!-- Shared LibPhyMT navigation fragment. Keep this file as a fragment: no html/head/body tags. -->
+<nav class="navbar" aria-label="Main navigation">
+  <div class="nav-background" aria-hidden="true"></div>
 
-    <nav class="navbar">
+  <!-- Deferred decorative video. The CSS gradient is visible immediately. -->
+  <video
+    class="nav-video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    data-src="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar.mp4"
+  ></video>
 
-      <div class="VideoBackground">
-        <video
-          autoplay
-          loop
-          muted
-          playsinline
-          disablePictureInPicture
-          controlsList="nodownload nofullscreen noremoteplayback"
-          oncontextmenu="return false;"
-        >
-          <source src="/LibPhyMT_mu/Main/Navigation-bar/LibPhyMTNavBar.mp4" type="video/mp4" />
-        </video>
-      </div>
+  <div class="nav-col nav-left">
+    <button
+      class="menu-icon"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
 
-      <!-- Left column: hamburger (mobile only) -->
-      <div class="nav-col nav-left">
-        <button class="menu-icon" aria-label="Open navigation menu" aria-expanded="false">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
-      </div>
+  <div class="nav-col nav-center">
+    <a class="Logo" href="/LibPhyMT_mu/index.html" aria-label="LibPhyMT home">
+      <img
+        src="/LibPhyMT_mu/Main/Navigation-bar/LOGOS.png"
+        alt="LibPhyMT"
+        width="385"
+        height="55"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </a>
+  </div>
 
-      <!-- Center column: logo -->
-      <div class="nav-col nav-center">
-        <a class="Logo" href="/LibPhyMT_mu/index.html">
-          <img src="/LibPhyMT_mu/Main/Navigation-bar/LOGOS.png" alt="LibPhyMT Logo" />
-        </a>
-      </div>
+  <div class="nav-col nav-right">
+    <ul class="nav-links">
+      <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
+      <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
+      <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
+      <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
+    </ul>
+  </div>
+</nav>
 
-      <!-- Right column: nav links (desktop) -->
-      <div class="nav-col nav-right">
-        <ul class="nav-links">
-          <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
-          <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
-          <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
-          <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
-        </ul>
-      </div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <ul>
+    <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
+    <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
+    <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
+    <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
+  </ul>
+</nav>
 
-    </nav>
-
-    <!-- Mobile dropdown — sibling of navbar so overflow:hidden never clips it -->
-    <div class="mobile-menu" id="mobileMenu">
-      <ul>
-        <li><a href="/LibPhyMT_mu/index.html">Home</a></li>
-        <li><a href="/LibPhyMT_mu/Main/Contact/index.html">Contact</a></li>
-        <li><a href="/LibPhyMT_mu/Main/About/index.html">About</a></li>
-        <li><a href="/LibPhyMT_mu/Main/Support/index.html">Support</a></li>
-      </ul>
-    </div>
-
-    <!-- Tap-outside-to-close backdrop -->
-    <div class="menu-backdrop" id="menuBackdrop"></div>
-
-  </body>
-</html>
+<button class="menu-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
