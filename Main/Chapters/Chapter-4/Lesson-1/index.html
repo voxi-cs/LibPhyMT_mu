@@ -628,7 +628,19 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
           of the supremum says \(\sup A\) has to be an <strong>upper bound</strong> and it has to be the smallest
           <strong>upper bound</strong>, which in this case we can see is \(2\). It is because \(2\) is an upper bound,
           while the elements of \(A\) can be made arbitrarily close to \(2\) from below. Therefore, no number smaller
-          than \(2\) can be an upper bound. Thus:
+          than \(2\) can be an upper bound. More precisely:
+           let \(c \lt 2\) be an arbitrary real number. Since \(2-c\gt 0\), by the Archimedean Property, we can choose \(n\in\mathbb N_0\) sufficiently large such that:
+
+          \[ n+1 \gt \frac{2}{2-c} \]
+          Rearranging, we get:
+
+          \[ \frac{2}{n+1} \lt 2-c \]
+          Thus:
+
+          \[ 2-\frac{2}{n+1} \gt c \]
+          Since \(2-\frac{2}{n+1}\in A\), we can see that \(c\) cannot be an upper bound of \(A\). Since \(c \lt 2\) was arbitrary, no real number smaller than \(2\) can be an upper bound of \(A\). Therefore, \(2\) is the least upper bound of \(A\).
+          
+          Thus:
           \[
           \sup A = 2.
           \]
@@ -720,19 +732,7 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
         </p>
         <p>
           Since every element of \(A\) is less than \(2\), \(2\) is an upper bound of \(A\). Since \(a_n\to2\),
-          the elements of \(A\) can be made arbitrarily close to \(2\) from below. 
-          more precisely:
-           let \(c\lt 2\) be an arbitrary real number. Since \(2-c \gt 0\), by the Archimedean Property, we can choose \(n\in\mathbb N_0\) sufficiently large such that:
-
-          \[ n+1 \gt \frac{2}{2-c} \]
-          Rearranging, we get:
-
-          \[ \frac{2}{n+1} \lt 2-c \]
-          Thus:
-
-          \[ 2-\frac{2}{n+1} > c \]
-          Since \(2-\frac{2}{n+1}\in A\), we can see that \(c\) cannot be an upper bound of \(A\). Since \(c\lt 2\) was arbitrary, no real number smaller than \(2\) can be an upper bound of \(A\). Therefore, \(2\) is the least upper bound of \(A\).
-          Therefore:
+          the elements of \(A\) can be made arbitrarily close to \(2\) from below. Therefore:
           \[
           \sup_{\mathbb R} A=2.
           \]
@@ -878,7 +878,7 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
              \[
              I_1 \supseteq I_2 \supseteq I_3 \supseteq I_4 \supseteq \dots
              \]
-             Then the countable&mdash;intersection over all \(n\in\mathbb N\)&mdash;intersection of all these sets is:
+             Then the countable&mdash;&mdash;intersection of all these sets is:
              \[
              \bigcap_{n=1}^{\infty} I_{n} \neq \varnothing.
              \]
