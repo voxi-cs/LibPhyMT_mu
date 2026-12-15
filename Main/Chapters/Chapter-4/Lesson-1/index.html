@@ -726,7 +726,7 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
           \]
           Therefore,
           \[
-          0 \lt e_n \lt \frac{e_0}{2^n},
+          0 \lt e_n \leq \frac{e_0}{2^n},
           \]
           and hence \(e_n\to0\). Thus \(a_n\to2\).
         </p>
@@ -741,7 +741,11 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
           \[
           t=\frac{s+2}{2}
           \]
-          is also irrational and satisfies \(2 \lt t \lt s\). Since every \(a_n \lt 2 \lt t\), \(t\) is a smaller irrational upper bound.
+          is also irrational. Indeed, if \(t\in\mathbb Q\), then
+          \[
+          s=2t-2\in\mathbb Q,
+          \]
+          contradicting \(s\in\mathbb I\). Also, \(2 \lt t \lt s\). Since every \(a_n \lt 2 \lt t\), \(t\) is a smaller irrational upper bound.
           Therefore, \(A\) has no least upper bound in \(\mathbb I\). Hence the least-upper-bound property does not hold
           on \(\mathbb I\).
         </p>
