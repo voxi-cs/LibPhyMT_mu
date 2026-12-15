@@ -720,7 +720,19 @@ We can create a set of all even numbers and call it \(\textit{E}\), as:
         </p>
         <p>
           Since every element of \(A\) is less than \(2\), \(2\) is an upper bound of \(A\). Since \(a_n\to2\),
-          the elements of \(A\) can be made arbitrarily close to \(2\) from below. Therefore:
+          the elements of \(A\) can be made arbitrarily close to \(2\) from below. 
+          more precisely:
+           let \(c\lt 2\) be an arbitrary real number. Since \(2-c \gt 0\), by the Archimedean Property, we can choose \(n\in\mathbb N_0\) sufficiently large such that:
+
+          \[ n+1 \gt \frac{2}{2-c} \]
+          Rearranging, we get:
+
+          \[ \frac{2}{n+1} \lt 2-c \]
+          Thus:
+
+          \[ 2-\frac{2}{n+1} > c \]
+          Since \(2-\frac{2}{n+1}\in A\), we can see that \(c\) cannot be an upper bound of \(A\). Since \(c\lt 2\) was arbitrary, no real number smaller than \(2\) can be an upper bound of \(A\). Therefore, \(2\) is the least upper bound of \(A\).
+          Therefore:
           \[
           \sup_{\mathbb R} A=2.
           \]
