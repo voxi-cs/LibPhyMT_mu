@@ -189,77 +189,7 @@
           \bigcup_{k=1}^{\infty} I_k, I_1, I_2, \dots \text{ are open intervals of } \mathbb R \right\} \]
         </p>
       </div>
-      <p>
-        Before going further, let me give you two simple examples that should
-        make the definition of outer measure clear.
-      </p>
-      <div class="cm-example-card">
-        <div class="cm-labels-row">
-          <div class="cm-badge cm-badge--example">EXAMPLE</div>
-        </div>
-        <p>
-          <strong
-            >Find the outer measure of the set \(E = (0,1)\).</strong
-          >
-        </p>
-        <!--Add Animation 2-->
-        <p>
-          We have the subset of \(\mathbb R\) as \(E = (0,1)\), and it is not
-          really difficult to see that there are a lot of ways we can cover
-          \(E\) with open intervals, as we can see above. But what we need to
-          find the outer measure is the infimum, and intuitively we can say that
-          the collection that gives the outer measure of \(E\) is the collection
-          of open intervals \(\{(0,1), \varnothing, \varnothing, \varnothing,
-          \dots\}\). If we take the sum \(\sum_{k=1}^{\infty} |I_k|\) for this
-          particular collection of open intervals, we get:
-          \[
-          \sum_{k=1}^{\infty} |I_k|
-          = |(0,1)| + |\varnothing| + |\varnothing| + \dots
-          = 1 + 0 + 0 + \dots = 1
-          \]
-          This shows that the infimum of the sums of the lengths of all possible
-          covers is at most \(1\). On the other hand, no collection of open
-          intervals that covers \(E=(0,1)\) can have a total length less than
-          \(1\). Therefore, the set of all possible sums
-          \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(1\), and hence the
-          outer measure of the subset \(E = (0,1)\) is its length
-          \(\ell(E)= |E| = 1\).
-        </p>
-      </div>
-      <div class="cm-example-card">
-        <div class="cm-labels-row">
-          <div class="cm-badge cm-badge--example">EXAMPLE</div>
-        </div>
-        <p>
-          <strong
-            >Find the outer measure of the set \(E = (1,2) \cup (6,9)\).</strong
-          >
-        </p>
-
-        <!--Add Animation 3-->
-        <p>
-          Like before, we can see the collection of open intervals that gives
-          the infimum is \(\{(1,2), (6,9), \varnothing, \varnothing, \dots\}\),
-          and if we take the sum \(\sum_{k=1}^{\infty} |I_k|\) for this
-          particular collection of open intervals, we get:
-          \[
-          \sum_{k=1}^{\infty} |I_k|
-          = |(1,2)| + |(6,9)| + |\varnothing| + \dots
-          = 1 + 3 + 0 + \dots = 4
-          \]
-          This shows that the infimum of the sums of the lengths of all possible
-          covers is at most \(4\). On the other hand, no collection of open
-          intervals that covers \(E=(1,2)\cup(6,9)\) can have a total length less
-          than \(4\). Thus, the set of all possible sums
-          \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(4\), and so the
-          outer measure of the subset \(E = (1,2) \cup (6,9)\) is
-          \(\ell(E)= |E| = 4\).
-        </p>
-      </div>
-
-      <p>
-        <strong>Attention:</strong> The examples we showed above only proves that the outer measure of the sets \(E\) is atmost certain value, we need more more understanding to find the outer measure. And thus we continue.
-      </p>
+     
       <p>
         Outer measure has some useful and desirable properties that allow us to
         carry out analysis with it. One such property is that every countable
