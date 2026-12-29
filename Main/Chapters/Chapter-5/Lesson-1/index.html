@@ -220,33 +220,7 @@
           This shows that the infimum of the sums of the lengths of all possible
           covers is at most \(1\). On the other hand, no collection of open
           intervals that covers \(E=(0,1)\) can have a total length less than
-          \(1\). To see this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
-          collection of open intervals that covers \(E\). For any
-          \(\epsilon>0\) such that \(\epsilon<\frac12\), we have
-          \[
-          [\epsilon,1-\epsilon]\subseteq(0,1)
-          \subseteq\bigcup_{k=1}^{\infty}I_k.
-          \]
-          Since \([\epsilon,1-\epsilon]\) is closed and bounded, by the
-          Heine-Borel theorem, there exists a finite subcollection
-          \(I_1,I_2,\dots,I_n\) that covers \([\epsilon,1-\epsilon]\).
-          Since the total length of finitely many open intervals covering a
-          closed interval must be at least the length of that closed interval,
-          we get
-          \[
-          \sum_{k=1}^{n}|I_k|\geq 1-2\epsilon.
-          \]
-          Also, since all the lengths are nonnegative, we have
-          \[
-          \sum_{k=1}^{\infty}|I_k|
-          \geq\sum_{k=1}^{n}|I_k|
-          \geq 1-2\epsilon.
-          \]
-          Since \(\epsilon>0\) is arbitrary, we conclude that
-          \[
-          \sum_{k=1}^{\infty}|I_k|\geq 1.
-          \]
-          Therefore, the set of all possible sums
+          \(1\). Therefore, the set of all possible sums
           \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(1\), and hence the
           outer measure of the subset \(E = (0,1)\) is its length
           \(\ell(E)= |E| = 1\).
@@ -276,54 +250,15 @@
           This shows that the infimum of the sums of the lengths of all possible
           covers is at most \(4\). On the other hand, no collection of open
           intervals that covers \(E=(1,2)\cup(6,9)\) can have a total length less
-          than \(4\). To see this, let \(\{I_k\}_{k=1}^{\infty}\) be any
-          countable collection of open intervals that covers \(E\). For any
-          \(\epsilon>0\) such that \(\epsilon<\frac12\), we have
-          \[
-          [1+\epsilon,2-\epsilon]\cup[6+\epsilon,9-\epsilon]
-          \subseteq E
-          \subseteq\bigcup_{k=1}^{\infty}I_k.
-          \]
-          Since \([1+\epsilon,2-\epsilon]\cup[6+\epsilon,9-\epsilon]\)
-          is closed and bounded, by the Heine-Borel theorem, there exists a
-          finite subcollection \(I_1,I_2,\dots,I_n\) that covers it.
-          Since the total length of finitely many open intervals covering
-          these two disjoint intervals must be at least the sum of their
-          lengths, we get
-          \[
-          \sum_{k=1}^{n}|I_k|
-          \geq (1-2\epsilon)+(3-2\epsilon)
-          =4-4\epsilon.
-          \]
-          Also, since all the lengths are nonnegative, we have
-          \[
-          \sum_{k=1}^{\infty}|I_k|
-          \geq\sum_{k=1}^{n}|I_k|
-          \geq4-4\epsilon.
-          \]
-          Since \(\epsilon>0\) is arbitrary, we conclude that
-          \[
-          \sum_{k=1}^{\infty}|I_k|\geq4.
-          \]
-          Thus, the set of all possible sums
+          than \(4\). Thus, the set of all possible sums
           \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(4\), and so the
           outer measure of the subset \(E = (1,2) \cup (6,9)\) is
           \(\ell(E)= |E| = 4\).
         </p>
       </div>
+
       <p>
-        <strong>Attention:</strong> The examples we showed above are procedures
-        used, and the logic that was used was nothing but a simplification of
-        the much broader picture. As we continue with measure theory, we will
-        be able to grasp these concepts more accurately and abstractly. But
-        here, these examples were shown just so the definition is clear to you
-        and to give you a sense of what the definition of outer measure is
-        trying to say. If you take the examples and the procedure used in the
-        examples too literally, thinking that this is how we work in measure
-        theory in general, then you will be misguided. So therefore, take these
-        examples as nothing but an oversimplified version of the much broader
-        picture of measure theory. So remember, there is much more to it than
-        what we have shown in these examples, which we are going to see now.
+        <strong>Attention:</strong> The examples we showed above only proves that the outer measure of the sets \(E\) is atmost certain value, we need more more understanding to find the outer measure. And thus we continue.
       </p>
       <p>
         Outer measure has some useful and desirable properties that allow us to
