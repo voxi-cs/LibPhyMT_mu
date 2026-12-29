@@ -203,32 +203,54 @@
           >
         </p>
         <!--Add Animation 2-->
-       <p>
-        To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
-        collection of open intervals that covers \(E=(0,1)\). Now, take
-        any \(a,b\in\mathbb R\) such that \(0\lt a \lt b \lt 1\). Since
-        \([a,b]\subseteq(0,1)\), this collection of open intervals also
-        covers \([a,b]\). Since \([a,b]\) is closed and bounded, by the
-        Heine-Borel theorem (which we will prove shortly), there must
-        exist a finite subcollection \(I_{k_1},I_{k_2},\dots,I_{k_n}\)
-        that covers \([a,b]\). We know that for any finite collection
-        of open intervals that covers \([a,b]\), the sum of their
-        lengths must be at least \(b-a\). Therefore, we have:
-        \[
-        \sum_{k=1}^{\infty}|I_k|
-        \geq
-        \sum_{j=1}^{n}|I_{k_j}|
-        \geq b-a
-        \]
-        Since this is true for every \(0 \lt a \lt b \lt 1\), we can let
-        \(a\to0\) and \(b\to1\), and obtain:
-        \[
-        \sum_{k=1}^{\infty}|I_k|\geq1
-        \]
-        Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
-        every possible sum of the lengths of the open intervals
-        covering \(E\) must be at least \(1\).
-      </p>
+        <p>
+          We have the subset of \(\mathbb R\) as \(E = (0,1)\), and it is not
+          really difficult to see that there are a lot of ways we can cover
+          \(E\) with open intervals, as we can see above. But what we need to
+          find the outer measure is the infimum, and intuitively we can say that
+          the collection that gives the outer measure of \(E\) is the collection
+          of open intervals \(\{(0,1), \varnothing, \varnothing, \varnothing,
+          \dots\}\). If we take the sum \(\sum_{k=1}^{\infty} |I_k|\) for this
+          particular collection of open intervals, we get:
+          \[
+          \sum_{k=1}^{\infty} |I_k|
+          = |(0,1)| + |\varnothing| + |\varnothing| + \dots
+          = 1 + 0 + 0 + \dots = 1
+          \]
+          This shows that the infimum of the sums of the lengths of all possible
+          covers is at most \(1\). On the other hand, no collection of open
+          intervals that covers \(E=(0,1)\) can have a total length less than
+          \(1\). To see this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
+          collection of open intervals that covers \(E\). For any
+          \(\epsilon>0\) such that \(\epsilon<\frac12\), we have
+          \[
+          [\epsilon,1-\epsilon]\subseteq(0,1)
+          \subseteq\bigcup_{k=1}^{\infty}I_k.
+          \]
+          Since \([\epsilon,1-\epsilon]\) is closed and bounded, by the
+          Heine-Borel theorem, there exists a finite subcollection
+          \(I_1,I_2,\dots,I_n\) that covers \([\epsilon,1-\epsilon]\).
+          Since the total length of finitely many open intervals covering a
+          closed interval must be at least the length of that closed interval,
+          we get
+          \[
+          \sum_{k=1}^{n}|I_k|\geq 1-2\epsilon.
+          \]
+          Also, since all the lengths are nonnegative, we have
+          \[
+          \sum_{k=1}^{\infty}|I_k|
+          \geq\sum_{k=1}^{n}|I_k|
+          \geq 1-2\epsilon.
+          \]
+          Since \(\epsilon>0\) is arbitrary, we conclude that
+          \[
+          \sum_{k=1}^{\infty}|I_k|\geq 1.
+          \]
+          Therefore, the set of all possible sums
+          \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(1\), and hence the
+          outer measure of the subset \(E = (0,1)\) is its length
+          \(\ell(E)= |E| = 1\).
+        </p>
       </div>
       <div class="cm-example-card">
         <div class="cm-labels-row">
@@ -242,41 +264,51 @@
 
         <!--Add Animation 3-->
         <p>
-          To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any
-          countable collection of open intervals that covers
-          \(E=(1,2)\cup(6,9)\). Now, consider the intersections
-          \(I_k\cap(1,2)\) and \(I_k\cap(6,9)\). These intersections
-          are either empty or open intervals, and the collection
-          \(\{I_k\cap(1,2)\}_{k=1}^{\infty}\) covers \((1,2)\), while
-          the collection \(\{I_k\cap(6,9)\}_{k=1}^{\infty}\) covers
-          \((6,9)\). By the same argument as in the previous example,
-          we must have:
+          Like before, we can see the collection of open intervals that gives
+          the infimum is \(\{(1,2), (6,9), \varnothing, \varnothing, \dots\}\),
+          and if we take the sum \(\sum_{k=1}^{\infty} |I_k|\) for this
+          particular collection of open intervals, we get:
           \[
-          \sum_{k=1}^{\infty}|I_k\cap(1,2)|\geq1
+          \sum_{k=1}^{\infty} |I_k|
+          = |(1,2)| + |(6,9)| + |\varnothing| + \dots
+          = 1 + 3 + 0 + \dots = 4
           \]
-          and
+          This shows that the infimum of the sums of the lengths of all possible
+          covers is at most \(4\). On the other hand, no collection of open
+          intervals that covers \(E=(1,2)\cup(6,9)\) can have a total length less
+          than \(4\). To see this, let \(\{I_k\}_{k=1}^{\infty}\) be any
+          countable collection of open intervals that covers \(E\). For any
+          \(\epsilon>0\) such that \(\epsilon<\frac12\), we have
           \[
-          \sum_{k=1}^{\infty}|I_k\cap(6,9)|\geq3
+          [1+\epsilon,2-\epsilon]\cup[6+\epsilon,9-\epsilon]
+          \subseteq E
+          \subseteq\bigcup_{k=1}^{\infty}I_k.
           \]
-          Since \((1,2)\) and \((6,9)\) are disjoint, for every
-          \(k\in\mathbb N\), we have:
+          Since \([1+\epsilon,2-\epsilon]\cup[6+\epsilon,9-\epsilon]\)
+          is closed and bounded, by the Heine-Borel theorem, there exists a
+          finite subcollection \(I_1,I_2,\dots,I_n\) that covers it.
+          Since the total length of finitely many open intervals covering
+          these two disjoint intervals must be at least the sum of their
+          lengths, we get
           \[
-          |I_k\cap(1,2)|+|I_k\cap(6,9)|\leq|I_k|
+          \sum_{k=1}^{n}|I_k|
+          \geq (1-2\epsilon)+(3-2\epsilon)
+          =4-4\epsilon.
           \]
-          Therefore, by adding these inequalities over all
-          \(k\in\mathbb N\), we get:
+          Also, since all the lengths are nonnegative, we have
           \[
-          \begin{aligned}
           \sum_{k=1}^{\infty}|I_k|
-          &\geq
-          \sum_{k=1}^{\infty}|I_k\cap(1,2)|
-          +\sum_{k=1}^{\infty}|I_k\cap(6,9)|\\
-          &\geq1+3=4
-          \end{aligned}
+          \geq\sum_{k=1}^{n}|I_k|
+          \geq4-4\epsilon.
           \]
-          Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
-          every possible sum of the lengths of the open intervals
-          covering \(E\) must be at least \(4\).
+          Since \(\epsilon>0\) is arbitrary, we conclude that
+          \[
+          \sum_{k=1}^{\infty}|I_k|\geq4.
+          \]
+          Thus, the set of all possible sums
+          \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(4\), and so the
+          outer measure of the subset \(E = (1,2) \cup (6,9)\) is
+          \(\ell(E)= |E| = 4\).
         </p>
       </div>
       <p>
