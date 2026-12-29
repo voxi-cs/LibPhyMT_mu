@@ -534,7 +534,7 @@
           E_1 \subseteq \bigcup_{U \in \mathcal C_1} U
           \]
           And therefore \(\mathcal C_1\) is an open cover of \(E_1\), and
-          \(\{(-1,2)\} \subset \mathcal C_1\) is a finite subcover of \(E_1\).
+          \(\{(-1,2)\} \subseteq \mathcal C_1\) is a finite subcover of \(E_1\).
         </p>
         <br>
         <p>
@@ -568,11 +568,7 @@
         our real analysis chapter was not complete yet, but we hope to get it
         done soon. The proof we will show now proves that every closed bounded
         subset of \(\mathbb R\) is compact. That is, it says every open cover of
-        a closed bounded subset of \(\mathbb R\) has a finite subcover. Here we
-        mean by subcover that the finite cover is obtained from the given cover
-        of the closed subset, meaning that given a closed subset and given any
-        cover of it, you can choose finitely many elements of the cover and
-        form a finite cover for the closed subset of \(\mathbb R\).
+        a closed bounded subset of \(\mathbb R\) has a finite subcover. 
       </p>
 
       <div class="theo-type1">
@@ -700,7 +696,7 @@
       <div class="theo-type1"> <h4>Theorem-5.005: \(|[a,b]| = b-a\)</h4> <p> Given a closed interval \([a,b]\) such that \(a\lt b\) and \(a,b \in \mathbb R\), the outer measure on this set is: \[ |[a,b]| = b-a \] </p> <h4>Proof:</h4> <p> Let us first prove that \(|[a,b]| \leq b-a\). Consider the open intervals for some \(\epsilon \gt 0\): \[ (a-\epsilon, b+\epsilon), \varnothing, \varnothing, \dots \] Here we can see that \((a-\epsilon, b+\epsilon) \cup \varnothing \cup \varnothing \cup \dots\) contains \([a,b]\). Therefore: \[ |[a,b]| \leq |(a-\epsilon, b+\epsilon)| + |\varnothing| + |\varnothing| + \dots = b-a + 2\epsilon. \] Since this is true for every \(\epsilon\gt 0\), we get: \[ |[a,b]| \leq b-a. \] Now we need to prove the other way around, that is, to prove that \(|[a,b]| \geq b-a\). To do that, we need to use the <strong>Heine-Borel Theorem</strong>. </p> <p> Suppose we have a sequence of arbitrary open intervals \(I_1,I_2,\dots\) such that: \[ [a,b] \subseteq \bigcup_{k=1}^{\infty} I_k. \] We know, since \([a,b]\) is a closed bounded interval, there are a finite number of \(I_k\)'s such that: \[ [a,b] \subseteq I_1 \cup I_2 \cup \dots \cup I_n \] for some \(n \in \mathbb Z^+\). To prove that \[ \sum_{k=1}^{\infty} \ell(I_k) \geq b-a, \] it is enough to prove that \[ \sum_{k=1}^{n} \ell(I_k) \geq b-a, \] since \[ \sum_{k=1}^{\infty} \ell(I_k) \geq \sum_{k=1}^{n} \ell(I_k). \] To prove this, we will use induction. </p> <h4>Base case: \(k=1\)</h4> <p> The base case \(k=1\) means that \(I_1\) covers the whole \([a,b]\). Since \(I_1\) is an open interval, we can write \(I_1=(c,d)\). Since \([a,b]\subseteq(c,d)\), we must have \(c\lt a\) and \(d \gt b\). Therefore: \[ \ell(I_1)=d-c>b-a. \] </p> <h4>Inductive step:</h4> <p> The induction hypothesis is that for any \(n\in\mathbb Z^+\), if any closed interval \([a,x]\) is covered by \(n\) open intervals, then: \[ [a,x] \subseteq I_1 \cup I_2 \cup \dots \cup I_n \implies \sum_{k=1}^{n} \ell(I_k) \geq x-a. \] </p> <p> Suppose now: \[ [a,b] \subseteq I_1 \cup I_2 \cup \dots \cup I_n \cup I_{n+1}. \] Now notice \(b\) has to be in one of those \(I_k\)'s. We will assume \(b \in I_{n+1}\); if not, we can simply relabel the intervals. Then \(I_{n+1}\) has the form \(I_{n+1}=(c,d)\). Since \(b\in(c,d)\), we have: \[ c \lt b \lt d. \] In this case, two things can happen: either \(c \lt a\), or \(a\leq c \lt b\). The first case is the easiest case to deal with, while in the second case we need to apply the induction hypothesis. </p> <h4>Case, \(c\lt a\):</h4> <p> Since \(b\in(c,d)\), we have \(d>b\). Therefore: \[ \ell(I_{n+1})=d-c>b-a. \] This was quite straightforward since \(d>b\) and \(c\lt a\), so \(d-c\) is certainly greater than \(b-a\). Hence: \[ \sum_{k=1}^{n+1}\ell(I_k) \geq \ell(I_{n+1}) >b-a. \] </p> <h4>Case, \(a\leq c \lt b\):</h4> <p> Here, since \(I_{n+1}=(c,d)\), we know that \(I_{n+1}\) contains none of the points in \([a,c]\). Therefore, the first \(n\) open intervals \(I_1,I_2,\dots,I_n\) have to cover \([a,c]\). Hence, by the induction hypothesis, we get: \[ \sum_{k=1}^{n}\ell(I_k)\geq c-a. \] Now add \(\ell(I_{n+1})\) to both sides. Then we get: \[ \sum_{k=1}^{n+1}\ell(I_k) \geq c-a+\ell(I_{n+1}) =c-a+d-c =d-a. \] Since \(d \gt b\), we get: \[ \sum_{k=1}^{n+1}\ell(I_k) \geq d-a \gt b-a. \] And finally we have: \[ \sum_{k=1}^{n+1}\ell(I_k)\geq b-a. \] </p> <p> Now, putting all this together from both cases, since the \(I_k\)'s were arbitrary, we have proven that: \[ \sum_{k=1}^{\infty}\ell(I_k)\geq b-a. \] Since this is true for every open interval cover of \([a,b]\), we can take the infimum over all such covers and get: \[ |[a,b]|\geq b-a. \] Now putting the first proof of \(|[a,b]|\leq b-a\) together, we get: \[ |[a,b]|=b-a. \] </p> <span class="qed"></span> </div>
 
       <p>
-        Now we have seen the outer measure on closed bounded subsets of
+        Now we have seen the outer measure on closed bounded intervals of
         \(\mathbb R\). In the next result, we will prove something that will
         motivate us to construct a more rigorous study of measure, not just on
         \(\mathbb R\). The following proves that, in general, not all subsets of
@@ -709,12 +705,7 @@
         union is not equal to the sum of their individual outer measures. Soon
         you will see the mathematical reasoning for why additivity is desired,
         but even without that, your intuition itself must be screaming that
-        additivity must hold for disjoint sets! And you are right in that way,
-        and to preserve that intuitive sense of measuring things, in the next
-        section of this lesson we are going to build a rigorous method of
-        <strong>measure</strong>, and those ideas will generalize to other
-        spaces such as \(\mathbb R^n\) and other abstract spaces. So let us
-        begin the proof of nonadditivity.
+        additivity must hold for disjoint sets! but that is not nessecarly true. The following theorem proves that there are disjoint subsets of \(\mathbb R\) such that the outer measure of their union is not equal to the sum of their individual outer measures. 
       </p>
       <div class="theo-type1">
 
@@ -995,35 +986,54 @@
 
       </div>
       <h3>\(\sigma\)-algebras</h3>
+      
       <p>
         Theorem 5.007 shows that we cannot define a measure \(\mu\) on
-        \(\mathbb{R}\) such that the function \(\mu\) satisfies all the
-        properties shown in the theorem; we at least need to sacrifice one of
-        the properties. But which one? Well, we can't really abandon (ii), (iii),
-        and (iv), as they are what give our measure its meaning as a notion of
-        length on \(\mathbb R\) that respects translation, so it leaves
-        us with (i). For property (i), we can't sacrifice the fact that \(\mu\)
-        is a positive function, but we can indeed sacrifice some of the elements
-        of \(\mathcal P(\mathbb R)\). And that is where
-        \(\sigma\)-algebra comes in. A \(\sigma\)-algebra is a collection of
-        subsets of \(\mathbb R\) that is closed under complements and countable
-        unions — the structural properties that allow a consistent measure to be
-        defined on its elements. We say elements of the \(\sigma\)-algebra are
-        \(\mathcal S\)-measurable, where \(\mathcal S\) is the \(\sigma\)-algebra
-        that is a subset of \(\mathcal P(\mathbb R)\), or just measurable.
+        the entire power set \(\mathcal P(\mathbb R)\) such that the
+        function \(\mu\) satisfies all the properties shown in the
+        theorem; we at least need to sacrifice one of the properties.
+        But which one? Well, for the particular measure we are trying
+        to construct on \(\mathbb R\), we want to keep (ii), (iii), and
+        (iv), as they are what give our measure its meaning as a notion
+        of length on \(\mathbb R\) that respects translation. This
+        leaves us with (i). However, we cannot sacrifice the fact that
+        \(\mu\) takes nonnegative extended real values, but we can
+        indeed sacrifice the requirement that its domain must be the
+        entire power set \(\mathcal P(\mathbb R)\). Instead, we can
+        restrict the collection of subsets on which \(\mu\) is defined,
+        and that is where \(\sigma\)-algebra comes in. A
+        \(\sigma\)-algebra is a collection of subsets of \(\mathbb R\)
+        that contains \(\mathbb R\) and is closed under complements and
+        countable unions — the structural properties that allow a
+        consistent measure to be defined on its elements. We say
+        elements of the \(\sigma\)-algebra are
+        \(\mathcal S\)-measurable, where \(\mathcal S\) is the
+        \(\sigma\)-algebra, or simply measurable.
       </p>
+
       <p>
-        One small thing: we call a function \(\mu\) a measure associated with
-        some \(\sigma\)-algebra if the set function \(\mu\) acts on sets in the
-        specific \(\sigma\)-algebra, assigns \(0\) to the empty set, and is
-        countably additive — the latter being property (iii) of
-        Theorem 5.007. Properties (ii) and (iv) additionally characterize the
-        Lebesgue measure specifically, requiring \(\mu\) to agree with length
-        on intervals and to be invariant under translation. Remember, a measure
-        \(\mu\) assigns to each set a sense of size; in the case of an interval,
-        for example, it is length; in the case of an enclosed surface, it is
-        area; in the case of an enclosed space, it is volume.
+        One small thing: we call a function \(\mu\) a measure on some
+        \(\sigma\)-algebra \(\mathcal S\) if it is a function
+        \(\mu:\mathcal S\to[0,\infty]\) that assigns \(0\) to the
+        empty set and is countably additive, meaning that for any
+        countable collection of pairwise disjoint sets
+        \(E_1,E_2,\dots\in\mathcal S\), we have:
+        \[
+          \mu\left(\bigcup_{k=1}^{\infty}E_k\right)
+          =
+          \sum_{k=1}^{\infty}\mu(E_k).
+        \]
+        Properties (ii) and (iv) are additional properties we want
+        from the particular measure we are constructing, requiring
+        \(\mu\) to agree with length on intervals and to be invariant
+        under translation. These are the properties we seek in the
+        Lebesgue measure on \(\mathbb R\). Remember, a measure
+        \(\mu\) assigns to each set a sense of size; in the case of an
+        interval, for example, it is length; in the case of an
+        enclosed surface, it is area; in the case of an enclosed
+        space, it is volume.
       </p>
+
       <div class="definition-box">
         <p>
           <strong class="DEF">Definition: \(\sigma\)-algebra</strong>
