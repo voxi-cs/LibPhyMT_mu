@@ -554,12 +554,18 @@
           (k, k+2) = (3,5)
           \]
           and so on. Eventually, as \(k\) increases, these intervals cover all
-          the positive numbers from \(1\) onward, and thus:
+          the numbers greater than \(1\), and thus:
           \[
-          [2,\infty) \subseteq \bigcup_{U \in \mathcal C_2} U
-          \implies E_2 \subseteq \bigcup_{U \in \mathcal C_2} U
+          \bigcup_{k=1}^{\infty}(k,k+2) = (1,\infty)
           \]
-          But notice there is no finite subcover for \(E_2\).
+          Since \(E_2 = [2,\infty)\), we have:
+          \[
+          E_2 \subseteq \bigcup_{U \in \mathcal C_2} U
+          \]
+          But notice there is no finite subcover for \(E_2\). This is because
+          the union of any finite number of intervals in \(\mathcal C_2\) is
+          bounded, whereas \(E_2 = [2,\infty)\) is unbounded. Therefore, no
+          finite subcollection of \(\mathcal C_2\) can cover \(E_2\).
         </p>
       </div>
 
@@ -1369,11 +1375,11 @@
         </p>
         <br />
         <p>
-          Let us define \(E_n\) to be the set of real numbers whose \(n\)-th
-          decimal digit is \(5\). We can write this set as:
+          Let us define \(E_n^+\) to be the set of nonnegative real numbers
+          whose \(n\)-th decimal digit is \(5\). We can write this set as:
           \[
-          E_n=
-          \bigcup_{m\in\mathbb Z}
+          E_n^+=
+          \bigcup_{m\in\mathbb Z_{\geq 0}}
           \bigcup_{k=0}^{10^{n-1}-1}
           \left[
           m+\frac{10k+5}{10^n},
@@ -1390,8 +1396,29 @@
           \right)
           \]
           consists of the numbers for which the \(n\)-th decimal digit is
-          \(5\). Since \(E_n\) is a countable union of intervals, \(E_n\) is a
-          Borel set.
+          \(5\). For negative numbers, we use the decimal digits of their
+          absolute values. Therefore, we define:
+          \[
+          E_n=E_n^+\cup(-E_n^+).
+          \]
+          Here we use the standard convention that whenever a number has two
+          decimal expansions, we choose the one that terminates, using
+          trailing zeros rather than an infinite sequence of \(9\)'s.
+        </p>
+        <p>
+          Now, notice that every interval appearing in the definition of
+          \(E_n^+\) is a Borel set. This is because we can write any such
+          half-open interval as:
+          \[
+          [a,b)=[a,b]\cap(-\infty,b).
+          \]
+          Here \([a,b]\) is a closed set and \((-\infty,b)\) is an open set.
+          Since every open and closed subset of \(\mathbb R\) is a Borel set,
+          and Borel sets are closed under finite intersections and countable
+          unions, each \(E_n^+\) is a Borel set. Also, the reflection of a
+          Borel set is Borel, since the map \(x\mapsto -x\) is a homeomorphism
+          of \(\mathbb R\). Thus, \(-E_n^+\) is also a Borel set, and therefore
+          \(E_n=E_n^+\cup(-E_n^+)\) is a Borel set.
         </p>
         <p>
           Now we need to express the condition that the digit \(5\) appears
