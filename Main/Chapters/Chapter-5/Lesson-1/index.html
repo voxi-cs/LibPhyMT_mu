@@ -715,138 +715,181 @@
       </p>
       <div class="theo-type1">
 
-        <h4>Theorem-5.006</h4>
+      <h4>Theorem-5.006</h4>
 
-        <p>
-          There are disjoint subsets \(A\) and \(B\) of \(\mathbb R\) such that:
-          \[
-          |A \cup B| \neq |A| + |B|
-          \]
-        </p>
+      <p>
+        There are disjoint subsets \(A\) and \(B\) of \(\mathbb R\) such that:
+        \[
+        |A \cup B| \neq |A| + |B|
+        \]
+      </p>
 
-        <h4>Proof:</h4>
+      <h4>Proof:</h4>
 
-        <p>
-          For each \(a \in [-1,1]\), let us define the set:
-          \[
-          \tilde{a} = \{c \in [-1,1] : a - c \in \mathbb{Q}\}
-          \]
-          This is the equivalence class of \(a\) under the relation that
-          declares two numbers equivalent if they differ by a rational. Now we
-          claim that if \(a, b \in [-1,1]\), then either
-          \(\tilde{a} = \tilde{b}\) or \(\tilde{a} \cap \tilde{b} = \varnothing\).
-          Suppose \(\tilde{a} \cap \tilde{b} \neq \varnothing\), so there is
-          some \(d \in \tilde{a} \cap \tilde{b}\). Then \(a-d\) and \(b-d\) are
-          both rational; subtracting, we conclude that \(a-b\) is a rational
-          number. The equation
-          \[
-          a-c = (a-b) + (b-c)
-          \]
-          now implies that if \(c \in [-1,1]\), then \(a-c\) is a rational
-          number if and only if \(b-c\) is a rational number. In other words,
-          \(\tilde{a} = \tilde{b}\).
-        </p>
+      <p>
+        For each \(a \in [-1,1]\), let us define the set:
+        \[
+        \tilde{a} = \{c \in [-1,1] : a - c \in \mathbb{Q}\}
+        \]
+        This is the equivalence class of \(a\) under the relation that
+        declares two numbers equivalent if they differ by a rational. Now we
+        claim that if \(a, b \in [-1,1]\), then either
+        \(\tilde{a} = \tilde{b}\) or \(\tilde{a} \cap \tilde{b} = \varnothing\).
+        Suppose \(\tilde{a} \cap \tilde{b} \neq \varnothing\), so there is
+        some \(d \in \tilde{a} \cap \tilde{b}\). Then \(a-d\) and \(b-d\) are
+        both rational; subtracting, we conclude that \(a-b\) is a rational
+        number. The equation
+        \[
+        a-c = (a-b) + (b-c)
+        \]
+        now implies that if \(c \in [-1,1]\), then \(a-c\) is a rational
+        number if and only if \(b-c\) is a rational number. In other words,
+        \(\tilde{a} = \tilde{b}\).
+      </p>
 
-        <p>
-          Now clearly \(a \in \tilde{a}\) for every \(a \in [-1,1]\), so:
-          \[
-          [-1,1] = \bigcup_{a \in [-1,1]} \tilde{a}
-          \]
-          and the distinct sets in \(\{\tilde{a} : a \in [-1,1]\}\) partition
-          \([-1,1]\) into disjoint equivalence classes. Using the
-          <strong>Axiom of Choice</strong>, let \(V\) be a set that contains
-          exactly one element in each of these distinct equivalence classes. So
-          for every \(a \in [-1,1]\), the set \(V \cap \tilde{a}\) has exactly
-          one element.
-        </p>
+      <p>
+        Before proceeding, let us establish the translation invariance of
+        outer measure. Let \(t \in \mathbb R\) and \(E \subseteq \mathbb R\).
+        If
+        \[
+        E \subseteq \bigcup_{k=1}^{\infty} I_k
+        \]
+        for some sequence of open intervals \(I_1,I_2,\ldots\), then:
+        \[
+        t+E \subseteq \bigcup_{k=1}^{\infty}(t+I_k).
+        \]
+        Since translating an interval does not change its length, the
+        total length of this covering remains unchanged. Taking the
+        infimum over all such coverings of \(E\), we obtain:
+        \[
+        |t+E| \leq |E|.
+        \]
+        Applying the same argument to \(t+E\) with the translation
+        \(-t\), we obtain:
+        \[
+        |E| \leq |t+E|.
+        \]
+        Combining these inequalities, we conclude that:
+        \[
+        \boxed{|t+E|=|E|}.
+        \]
+      </p>
 
-        <p>
-          Let \(r_1, r_2, \dots\) be a sequence of distinct rational numbers
-          such that:
-          \[
-          [-2,2] \cap \mathbb{Q} = \{r_1, r_2, \dots\}
-          \]
-          Then:
-          \[
-          [-1,1] \subseteq \bigcup_{k=1}^{\infty}(r_k + V)
-          \]
-          where this inclusion holds because if \(a \in [-1,1]\), then letting
-          \(v\) be the unique element of \(V \cap \tilde{a}\), we have
-          \(a-v \in \mathbb{Q}\), which implies \(a-v \in [-2,2]\). Therefore,
-          \(a-v=r_k\) for some \(k \in \mathbb{Z}^+\), and hence
-          \(a=r_k+v\in r_k+V\).
-        </p>
+      <p>
+        Now clearly \(a \in \tilde{a}\) for every \(a \in [-1,1]\), so:
+        \[
+        [-1,1] = \bigcup_{a \in [-1,1]} \tilde{a}
+        \]
+        and the distinct sets in \(\{\tilde{a} : a \in [-1,1]\}\) partition
+        \([-1,1]\) into disjoint equivalence classes. Using the
+        <strong>Axiom of Choice</strong>, let \(V\) be a set that contains
+        exactly one element in each of these distinct equivalence classes. So
+        for every \(a \in [-1,1]\), the set \(V \cap \tilde{a}\) has exactly
+        one element.
+      </p>
 
-        <p>
-          The set inclusion above, the order-preserving property of outer
-          measure, and the countable subadditivity of outer measure imply:
-          \[
-          |[-1,1]| \leq
-          \left|\bigcup_{k=1}^{\infty}(r_k + V)\right|
-          \leq \sum_{k=1}^{\infty}|r_k + V|
-          \]
-          We know that \(|[-1,1]| = 2\). The translation invariance of outer
-          measure then allows us to rewrite the inequality above as:
-          \[
-          2 \leq \sum_{k=1}^{\infty}|V|
-          \]
-          Thus \(|V| > 0\).
-        </p>
+      <p>
+        Let \(r_1, r_2, \dots\) be a sequence of distinct rational numbers
+        such that:
+        \[
+        [-2,2] \cap \mathbb{Q} = \{r_1, r_2, \dots\}
+        \]
+        Then:
+        \[
+        [-1,1] \subseteq \bigcup_{k=1}^{\infty}(r_k + V)
+        \]
+        where this inclusion holds because if \(a \in [-1,1]\), then letting
+        \(v\) be the unique element of \(V \cap \tilde{a}\), we have
+        \(a-v \in \mathbb{Q}\), which implies \(a-v \in [-2,2]\). Therefore,
+        \(a-v=r_k\) for some \(k \in \mathbb{Z}^+\), and hence
+        \(a=r_k+v\in r_k+V\).
+      </p>
 
-        <p>
-          Note that the sets \(r_1 + V, r_2 + V, \dots\) are pairwise disjoint.
-          (Proof: Suppose there exists
-          \(t \in (r_j + V) \cap (r_k + V)\). Then
-          \(t = r_j + v_1 = r_k + v_2\) for some \(v_1, v_2 \in V\), which
-          implies
-          \[
-          v_1-v_2 = r_k-r_j \in \mathbb{Q}.
-          \]
-          Our construction of \(V\) now implies that \(v_1=v_2\), which implies
-          \(r_j=r_k\), which implies \(j=k\).)
-        </p>
+      <p>
+        The set inclusion above, the order-preserving property of outer
+        measure, and the countable subadditivity of outer measure imply:
+        \[
+        |[-1,1]| \leq
+        \left|\bigcup_{k=1}^{\infty}(r_k + V)\right|
+        \leq \sum_{k=1}^{\infty}|r_k + V|.
+        \]
+        Since \(|[-1,1]|=2\), and by the translation invariance of outer
+        measure established above, we obtain:
+        \[
+        2 \leq \sum_{k=1}^{\infty}|r_k + V|
+        = \sum_{k=1}^{\infty}|V|.
+        \]
+        If \(|V|=0\), then the right-hand side would be zero, giving
+        \(2\leq 0\), which is a contradiction. Thus:
+        \[
+        |V|>0.
+        \]
+        Also, since \(V\subseteq[-1,1]\), the monotonicity of outer measure
+        gives \(|V|\leq 2\).
+      </p>
 
-        <p>
-          Let \(n \in \mathbb{Z}^+\). Clearly:
-          \[
-          \bigcup_{k=1}^{n}(r_k + V) \subseteq [-3,3]
-          \]
-          because \(V \subseteq [-1,1]\) and each \(r_k \in [-2,2]\). The set
-          inclusion above implies:
-          \[
-          \left|\bigcup_{k=1}^{n}(r_k + V)\right| \leq 6
-          \]
-          However:
-          \[
-          \sum_{k=1}^{n}|r_k + V|
-          = \sum_{k=1}^{n}|V|
-          = n\,|V|
-          \]
-          Since \(|V| > 0\), we can choose \(n \in \mathbb{Z}^+\) such that
-          \(n|V| > 6\). Thus:
-          \[
-          \left|\bigcup_{k=1}^{n}(r_k + V)\right|
-          <
-          \sum_{k=1}^{n}|r_k + V|
-          \]
-          If we had \(|A \cup B| = |A| + |B|\) for all disjoint subsets
-          \(A, B\) of \(\mathbb{R}\), then by induction on \(n\) we would have
-          \[
-          \left|\bigcup_{k=1}^{n} A_k\right|
-          = \sum_{k=1}^{n}|A_k|
-          \]
-          for all disjoint subsets \(A_1, \dots, A_n\) of \(\mathbb{R}\).
-          However, the inequality above tells us that no such result holds.
-          Thus there exist disjoint subsets \(A\) and \(B\) of \(\mathbb{R}\)
-          such that
-          \[
-          |A \cup B| \neq |A| + |B|.
-          \]
-        </p>
+      <p>
+        Note that the sets \(r_1 + V, r_2 + V, \dots\) are pairwise disjoint.
+        (Proof: Suppose there exists
+        \(t \in (r_j + V) \cap (r_k + V)\). Then
+        \(t = r_j + v_1 = r_k + v_2\) for some \(v_1, v_2 \in V\), which
+        implies
+        \[
+        v_1-v_2 = r_k-r_j \in \mathbb{Q}.
+        \]
+        Thus \(v_1\) and \(v_2\) belong to the same equivalence class.
+        Since \(V\) contains exactly one representative from each
+        equivalence class, we must have \(v_1=v_2\). Consequently,
+        \(r_j=r_k\), which implies \(j=k\), since the rational numbers
+        \(r_1,r_2,\ldots\) are distinct.)
+      </p>
 
-        <span class="qed"></span>
+      <p>
+        Let \(n \in \mathbb{Z}^+\). Clearly:
+        \[
+        \bigcup_{k=1}^{n}(r_k + V) \subseteq [-3,3]
+        \]
+        because \(V \subseteq [-1,1]\) and each \(r_k \in [-2,2]\). The set
+        inclusion above implies:
+        \[
+        \left|\bigcup_{k=1}^{n}(r_k + V)\right| \leq 6.
+        \]
+        However, by translation invariance:
+        \[
+        \sum_{k=1}^{n}|r_k + V|
+        = \sum_{k=1}^{n}|V|
+        = n\,|V|.
+        \]
+        Since \(0<|V|\leq2\), we can choose \(n\in\mathbb Z^+\)
+        sufficiently large such that \(n|V|>6\). Thus:
+        \[
+        \left|\bigcup_{k=1}^{n}(r_k + V)\right|
+        <
+        \sum_{k=1}^{n}|r_k + V|.
+        \]
+        Therefore, outer measure is not finitely additive on these
+        pairwise disjoint sets.
+      </p>
 
-      </div>
+      <p>
+        If we had \(|A \cup B| = |A| + |B|\) for all disjoint subsets
+        \(A, B\) of \(\mathbb R\), then by induction on \(n\) we would have:
+        \[
+        \left|\bigcup_{k=1}^{n} A_k\right|
+        = \sum_{k=1}^{n}|A_k|
+        \]
+        for all pairwise disjoint subsets \(A_1, \dots, A_n\) of
+        \(\mathbb R\). However, the inequality above contradicts this.
+        Hence, there must exist disjoint subsets \(A\) and \(B\) of
+        \(\mathbb R\) such that:
+        \[
+        |A \cup B| \neq |A| + |B|.
+        \]
+      </p>
+
+      <span class="qed"></span>
+
+    </div>
 
       <h2>Measure and Measure Space</h2>
 
@@ -1376,7 +1419,8 @@
         <br />
         <p>
           Let us define \(E_n^+\) to be the set of nonnegative real numbers
-          whose \(n\)-th decimal digit is \(5\). We can write this set as:
+          whose \(n\)-th decimal digit (the \(n\)-th digit after the decimal
+          point) is \(5\), where \(n\in\mathbb Z^+\). We can write this set as:
           \[
           E_n^+=
           \bigcup_{m\in\mathbb Z_{\geq 0}}
@@ -1399,7 +1443,11 @@
           \(5\). For negative numbers, we use the decimal digits of their
           absolute values. Therefore, we define:
           \[
-          E_n=E_n^+\cup(-E_n^+).
+          E_n=E_n^+\cup(-E_n^+),
+          \]
+          where
+          \[
+          -E_n^+=\{-x:x\in E_n^+\}.
           \]
           Here we use the standard convention that whenever a number has two
           decimal expansions, we choose the one that terminates, using
@@ -1426,7 +1474,7 @@
           decimal digit of \(x\) is \(5\). If the digit \(5\) appears infinitely
           often, then no matter how far we go into the decimal expansion, there
           must always be another \(5\) after that point. Therefore, for every
-          \(N\in\mathbb Z^+\), there must be some \(n\ge N\) such that
+          \(N\in\mathbb Z^+\), there must be some \(n\geq N\) such that
           \(x\in E_n\). In terms of sets, this means:
           \[
           x\in\bigcup_{n=N}^{\infty}E_n.
