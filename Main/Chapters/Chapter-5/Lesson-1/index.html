@@ -198,63 +198,46 @@
           <div class="cm-badge cm-badge--example">EXAMPLE</div>
         </div>
         <p>
-          <strong>
-            Find the outer measure of the set \(E = (0,1)\).
-          </strong>
+          <strong
+            >Find the outer measure of the set \(E = (0,1)\).</strong
+          >
         </p>
         <!--Add Animation 2-->
-        <p>
-          To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
-          collection of open intervals that covers \(E=(0,1)\). Now, take
-          any \(a,b\in\mathbb R\) such that \(0\lt a \lt b \lt 1\). Since
-          \([a,b]\subseteq(0,1)\), this collection of open intervals also
-          covers \([a,b]\). Since \([a,b]\) is closed and bounded, by the
-          Heine-Borel theorem (which we will prove shortly), there must
-          exist a finite subcollection \(I_{k_1},I_{k_2},\dots,I_{k_n}\)
-          that covers \([a,b]\). We know that for any finite collection
-          of open intervals that covers \([a,b]\), the sum of their
-          lengths must be at least \(b-a\). Therefore, we have:
-          \[
-          \sum_{k=1}^{\infty}|I_k|
-          \geq
-          \sum_{j=1}^{n}|I_{k_j}|
-          \geq b-a
-          \]
-          Since this is true for every \(0 \lt a \lt b \lt 1\), we can let
-          \(a\to0\) and \(b\to1\), and obtain:
-          \[
-          \sum_{k=1}^{\infty}|I_k|\geq1.
-          \]
-          Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
-          every possible sum of the lengths of the open intervals
-          covering \(E\) must be at least \(1\). Hence, by the definition
-          of outer measure:
-          \[
-          |E|\geq1.
-          \]
-        </p>
-        <p>
-          On the other hand, notice that \(E=(0,1)\) is itself an open
-          interval. Therefore, we can cover \(E\) using just this single
-          interval, whose length is \(1\). Thus, by the definition of
-          outer measure:
-          \[
-          |E|\leq |(0,1)|=1.
-          \]
-          Combining both inequalities, we obtain:
-          \[
-          \boxed{|E|=1}.
-          \]
-        </p>
+       <p>
+        To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
+        collection of open intervals that covers \(E=(0,1)\). Now, take
+        any \(a,b\in\mathbb R\) such that \(0\lt a \lt b \lt 1\). Since
+        \([a,b]\subseteq(0,1)\), this collection of open intervals also
+        covers \([a,b]\). Since \([a,b]\) is closed and bounded, by the
+        Heine-Borel theorem (which we will prove shortly), there must
+        exist a finite subcollection \(I_{k_1},I_{k_2},\dots,I_{k_n}\)
+        that covers \([a,b]\). We know that for any finite collection
+        of open intervals that covers \([a,b]\), the sum of their
+        lengths must be at least \(b-a\). Therefore, we have:
+        \[
+        \sum_{k=1}^{\infty}|I_k|
+        \geq
+        \sum_{j=1}^{n}|I_{k_j}|
+        \geq b-a
+        \]
+        Since this is true for every \(0 \lt a \lt b \lt 1\), we can let
+        \(a\to0\) and \(b\to1\), and obtain:
+        \[
+        \sum_{k=1}^{\infty}|I_k|\geq1
+        \]
+        Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
+        every possible sum of the lengths of the open intervals
+        covering \(E\) must be at least \(1\).
+      </p>
       </div>
       <div class="cm-example-card">
         <div class="cm-labels-row">
           <div class="cm-badge cm-badge--example">EXAMPLE</div>
         </div>
         <p>
-          <strong>
-            Find the outer measure of the set \(E = (1,2) \cup (6,9)\).
-          </strong>
+          <strong
+            >Find the outer measure of the set \(E = (1,2) \cup (6,9)\).</strong
+          >
         </p>
 
         <!--Add Animation 3-->
@@ -273,12 +256,12 @@
           \]
           and
           \[
-          \sum_{k=1}^{\infty}|I_k\cap(6,9)|\geq3.
+          \sum_{k=1}^{\infty}|I_k\cap(6,9)|\geq3
           \]
           Since \((1,2)\) and \((6,9)\) are disjoint, for every
           \(k\in\mathbb N\), we have:
           \[
-          |I_k\cap(1,2)|+|I_k\cap(6,9)|\leq|I_k|.
+          |I_k\cap(1,2)|+|I_k\cap(6,9)|\leq|I_k|
           \]
           Therefore, by adding these inequalities over all
           \(k\in\mathbb N\), we get:
@@ -288,33 +271,12 @@
           &\geq
           \sum_{k=1}^{\infty}|I_k\cap(1,2)|
           +\sum_{k=1}^{\infty}|I_k\cap(6,9)|\\
-          &\geq1+3=4.
+          &\geq1+3=4
           \end{aligned}
           \]
           Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
           every possible sum of the lengths of the open intervals
-          covering \(E\) must be at least \(4\). Hence, by the definition
-          of outer measure:
-          \[
-          |E|\geq4.
-          \]
-        </p>
-        <p>
-          On the other hand, notice that \(E\) itself is the union of
-          two open intervals, namely \((1,2)\) and \((6,9)\). Therefore,
-          we can cover \(E\) using these two intervals, whose total
-          length is:
-          \[
-          |(1,2)|+|(6,9)|=(2-1)+(9-6)=4.
-          \]
-          Thus, by the definition of outer measure:
-          \[
-          |E|\leq4.
-          \]
-          Combining both inequalities, we obtain:
-          \[
-          \boxed{|E|=4}.
-          \]
+          covering \(E\) must be at least \(4\).
         </p>
       </div>
       <p>
