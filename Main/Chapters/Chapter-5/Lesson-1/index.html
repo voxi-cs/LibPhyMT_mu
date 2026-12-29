@@ -248,75 +248,75 @@
         </p>
       </div>
       <div class="cm-example-card">
-      <div class="cm-labels-row">
-        <div class="cm-badge cm-badge--example">EXAMPLE</div>
-      </div>
-      <p>
-        <strong>
-          Find the outer measure of the set \(E = (1,2) \cup (6,9)\).
-        </strong>
-      </p>
+        <div class="cm-labels-row">
+          <div class="cm-badge cm-badge--example">EXAMPLE</div>
+        </div>
+        <p>
+          <strong>
+            Find the outer measure of the set \(E = (1,2) \cup (6,9)\).
+          </strong>
+        </p>
 
-      <!--Add Animation 3-->
-      <p>
-        To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any
-        countable collection of open intervals that covers
-        \(E=(1,2)\cup(6,9)\). Now, consider the intersections
-        \(I_k\cap(1,2)\) and \(I_k\cap(6,9)\). These intersections
-        are either empty or open intervals, and the collection
-        \(\{I_k\cap(1,2)\}_{k=1}^{\infty}\) covers \((1,2)\), while
-        the collection \(\{I_k\cap(6,9)\}_{k=1}^{\infty}\) covers
-        \((6,9)\). By the same argument as in the previous example,
-        we must have:
-        \[
-        \sum_{k=1}^{\infty}|I_k\cap(1,2)|\geq1
-        \]
-        and
-        \[
-        \sum_{k=1}^{\infty}|I_k\cap(6,9)|\geq3.
-        \]
-        Since \((1,2)\) and \((6,9)\) are disjoint, for every
-        \(k\in\mathbb N\), we have:
-        \[
-        |I_k\cap(1,2)|+|I_k\cap(6,9)|\leq|I_k|.
-        \]
-        Therefore, by adding these inequalities over all
-        \(k\in\mathbb N\), we get:
-        \[
-        \begin{aligned}
-        \sum_{k=1}^{\infty}|I_k|
-        &\geq
-        \sum_{k=1}^{\infty}|I_k\cap(1,2)|
-        +\sum_{k=1}^{\infty}|I_k\cap(6,9)|\\
-        &\geq1+3=4.
-        \end{aligned}
-        \]
-        Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
-        every possible sum of the lengths of the open intervals
-        covering \(E\) must be at least \(4\). Hence, by the definition
-        of outer measure:
-        \[
-        |E|\geq4.
-        \]
-      </p>
-      <p>
-        On the other hand, notice that \(E\) itself is the union of
-        two open intervals, namely \((1,2)\) and \((6,9)\). Therefore,
-        we can cover \(E\) using these two intervals, whose total
-        length is:
-        \[
-        |(1,2)|+|(6,9)|=(2-1)+(9-6)=4.
-        \]
-        Thus, by the definition of outer measure:
-        \[
-        |E|\leq4.
-        \]
-        Combining both inequalities, we obtain:
-        \[
-        \boxed{|E|=4}.
-        \]
-      </p>
-    </div>
+        <!--Add Animation 3-->
+        <p>
+          To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any
+          countable collection of open intervals that covers
+          \(E=(1,2)\cup(6,9)\). Now, consider the intersections
+          \(I_k\cap(1,2)\) and \(I_k\cap(6,9)\). These intersections
+          are either empty or open intervals, and the collection
+          \(\{I_k\cap(1,2)\}_{k=1}^{\infty}\) covers \((1,2)\), while
+          the collection \(\{I_k\cap(6,9)\}_{k=1}^{\infty}\) covers
+          \((6,9)\). By the same argument as in the previous example,
+          we must have:
+          \[
+          \sum_{k=1}^{\infty}|I_k\cap(1,2)|\geq1
+          \]
+          and
+          \[
+          \sum_{k=1}^{\infty}|I_k\cap(6,9)|\geq3.
+          \]
+          Since \((1,2)\) and \((6,9)\) are disjoint, for every
+          \(k\in\mathbb N\), we have:
+          \[
+          |I_k\cap(1,2)|+|I_k\cap(6,9)|\leq|I_k|.
+          \]
+          Therefore, by adding these inequalities over all
+          \(k\in\mathbb N\), we get:
+          \[
+          \begin{aligned}
+          \sum_{k=1}^{\infty}|I_k|
+          &\geq
+          \sum_{k=1}^{\infty}|I_k\cap(1,2)|
+          +\sum_{k=1}^{\infty}|I_k\cap(6,9)|\\
+          &\geq1+3=4.
+          \end{aligned}
+          \]
+          Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
+          every possible sum of the lengths of the open intervals
+          covering \(E\) must be at least \(4\). Hence, by the definition
+          of outer measure:
+          \[
+          |E|\geq4.
+          \]
+        </p>
+        <p>
+          On the other hand, notice that \(E\) itself is the union of
+          two open intervals, namely \((1,2)\) and \((6,9)\). Therefore,
+          we can cover \(E\) using these two intervals, whose total
+          length is:
+          \[
+          |(1,2)|+|(6,9)|=(2-1)+(9-6)=4.
+          \]
+          Thus, by the definition of outer measure:
+          \[
+          |E|\leq4.
+          \]
+          Combining both inequalities, we obtain:
+          \[
+          \boxed{|E|=4}.
+          \]
+        </p>
+      </div>
       <p>
         <strong>Attention:</strong> The examples we showed above are procedures
         used, and the logic that was used was nothing but a simplification of
