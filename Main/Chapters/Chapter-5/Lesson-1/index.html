@@ -136,10 +136,8 @@
         interval of \(\mathbb R\) when both \(a\) and \(b\) are finite. So if
         we have an open interval \((0,1)\), then its length or outer measure
         is \(1-0=1\). But what about when either \(a\) or \(b\) is \(\infty\)?
-        Well, in that case, we define the outer measure to be \(\infty\). It is
-        not really difficult to see why we do that; as one endpoint stretches to
-        infinity, it is reasonable to define the length of the open interval to
-        be infinity. And so here is the formal definition of the outer measure
+        Well, in that case, we define the outer measure to be \(\infty\).
+        And so here is the formal definition of the outer measure
         of an open interval:
       </p>
       <div class="definition-box">
@@ -206,28 +204,32 @@
           >
         </p>
         <!--Add Animation 2-->
-        <p>
-          We have the subset of \(\mathbb R\) as \(E = (0,1)\), and it is not
-          really difficult to see that there are a lot of ways we can cover
-          \(E\) with open intervals, as we can see above. But what we need to
-          find the outer measure is the infimum, and intuitively we can say that
-          the collection that gives the outer measure of \(E\) is the collection
-          of open intervals \(\{(0,1), \varnothing, \varnothing, \varnothing,
-          \dots\}\). If we take the sum \(\sum_{k=1}^{\infty} |I_k|\) for this
-          particular collection of open intervals, we get:
-          \[
-          \sum_{k=1}^{\infty} |I_k|
-          = |(0,1)| + |\varnothing| + |\varnothing| + \dots
-          = 1 + 0 + 0 + \dots = 1
-          \]
-          This shows that the infimum of the sums of the lengths of all possible
-          covers is at most \(1\). On the other hand, no collection of open
-          intervals that covers \(E=(0,1)\) can have a total length less than
-          \(1\). Therefore, the set of all possible sums
-          \(\sum_{k=1}^{\infty} |I_k|\) is bounded below by \(1\), and hence the
-          outer measure of the subset \(E = (0,1)\) is its length
-          \(\ell(E)= |E| = 1\).
-        </p>
+       <p>
+        To justify this, let \(\{I_k\}_{k=1}^{\infty}\) be any countable
+        collection of open intervals that covers \(E=(0,1)\). Now, take
+        any \(a,b\in\mathbb R\) such that \(0\lt a \lt b \lt 1\). Since
+        \([a,b]\subseteq(0,1)\), this collection of open intervals also
+        covers \([a,b]\). Since \([a,b]\) is closed and bounded, by the
+        Heine-Borel theorem (which we will prove shortly), there must
+        exist a finite subcollection \(I_{k_1},I_{k_2},\dots,I_{k_n}\)
+        that covers \([a,b]\). We know that for any finite collection
+        of open intervals that covers \([a,b]\), the sum of their
+        lengths must be at least \(b-a\). Therefore, we have:
+        \[
+        \sum_{k=1}^{\infty}|I_k|
+        \geq
+        \sum_{j=1}^{n}|I_{k_j}|
+        \geq b-a
+        \]
+        Since this is true for every \(0 \lt a \lt b \lt 1\), we can let
+        \(a\to0\) and \(b\to1\), and obtain:
+        \[
+        \sum_{k=1}^{\infty}|I_k|\geq1
+        \]
+        Since the collection \(\{I_k\}_{k=1}^{\infty}\) was arbitrary,
+        every possible sum of the lengths of the open intervals
+        covering \(E\) must be at least \(1\).
+      </p>
       </div>
       <div class="cm-example-card">
         <div class="cm-labels-row">
